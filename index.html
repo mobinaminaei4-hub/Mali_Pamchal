@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>تراز ۳۶۰ | سامانه جامع حسابداری و مدیریت شرکت تولیدی رزین پارس پامچال</title>
+  <!-- Formal Corporate Persian Fonts: Estedad & Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@master/fonts/webfonts/Estedad-FD.css" rel="stylesheet" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    /* ============================================================
+       1. THEME SYSTEM — DEFAULT: DEEP EXECUTIVE SAPPHIRE-SLATE
+       ============================================================ */
+    :root, body.theme-sapphire {
+      --bg-grad-1: #071326;
+      --bg-grad-2: #0c1f3d;
+      --bg-grad-3: #102a4e;
+      --bg-grad-4: #09182e;
+      --surface: rgba(15, 29, 52, 0.84);
+      --surface-solid: #112240;
+      --surface-soft: rgba(10, 22, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.24);
+      --border-soft: rgba(148, 163, 184, 0.14);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.16);
+      --accent: #2dd4bf;
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --shadow: 0 14px 36px -12px rgba(2, 6, 23, 0.65);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --sidebar-w: 274px;
+      --topbar-h: 68px;
+    }
+
+    /* Theme 2: Muted Steel-Blue Day Mode (Never Harsh White) */
+    body.theme-steel {
+      --bg-grad-1: #cbd5e1;
+      --bg-grad-2: #dbe4ef;
+      --bg-grad-3: #c7d6e8;
+      --bg-grad-4: #d3dfec;
+      --surface: rgba(238, 243, 249, 0.90);
+      --surface-solid: #e9eff6;
+      --surface-soft: #dde6f0;
+      --border: #94a3b8;
+      --border-soft: #b8c7d9;
+      --text: #0f172a;
+      --text-muted: #334155;
+      --primary: #0369a1;
+      --primary-dark: #075985;
+      --primary-soft: rgba(3, 105, 161, 0.12);
+      --gold: #b45309;
+      --gold-soft: rgba(180, 83, 9, 0.14);
+      --accent: #0f766e;
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.14);
+      --warning: #b45309;
+      --warning-soft: rgba(180, 83, 9, 0.14);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.14);
+      --purple: #6d28d9;
+      --purple-soft: rgba(109, 40, 217, 0.14);
+      --shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.18);
+    }
+
+    /* Theme 3: Midnight Carbon */
+    body.theme-carbon {
+      --bg-grad-1: #090b10;
+      --bg-grad-2: #11151f;
+      --bg-grad-3: #161b26;
+      --bg-grad-4: #0c0f16;
+      --surface: rgba(20, 24, 34, 0.90);
+      --surface-solid: #161b26;
+      --surface-soft: #0f131c;
+      --border: rgba(148, 163, 184, 0.22);
+      --border-soft: rgba(148, 163, 184, 0.12);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #22d3ee;
+      --primary-dark: #0891b2;
+      --primary-soft: rgba(34, 211, 238, 0.14);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.15);
+      --accent: #38bdf8;
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.15);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.15);
+      --shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.78);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Estedad-FD', 'Vazirmatn', Tahoma, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      letter-spacing: -0.01em;
+    }
+
+    body {
+      background: linear-gradient(128deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3), var(--bg-grad-4));
+      background-size: 320% 320%;
+      animation: ambientFlow 18s ease infinite;
+    }
+    body.bg-paused { animation-play-state: paused; }
+    @keyframes ambientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Prevent iPhone Safari auto-zoom */
+    input, select, textarea, button {
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+    }
+    select option {
+      background: var(--surface-solid);
+      color: var(--text);
+    }
+
+    /* Smart Cursor Feedback */
+    [data-cursor="action"], button, .nav-item, .tab-btn { cursor: pointer; }
+    [data-cursor="money"] { cursor: zoom-in; }
+    [data-cursor="chart"] { cursor: crosshair; }
+    [data-cursor="print"] { cursor: copy; }
+    [data-cursor="alarm"] { cursor: help; }
+    [data-cursor="birthday"] { cursor: pointer; }
+    [data-cursor="ai"] { cursor: cell; }
+
+    #smartCursorBadge {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary-dark), var(--gold));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transform: translate(-50%, -145%);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    #smartCursorBadge.visible { opacity: 1; }
+
+    /* Strict Tabular Numerals for Accounting Alignment */
+    .num, .acc-table td.num-col, .acc-table th.num-col {
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-solid);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.acc-table { table-layout: fixed; min-width: 780px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+    th { background: var(--surface-soft); font-weight: 700; color: var(--text-muted); font-size: 12.5px; white-space: nowrap; }
+    tbody tr:hover { background: var(--primary-soft); }
+    tfoot td { background: var(--surface-soft); font-weight: 800; border-top: 2px solid var(--primary); }
+
+    /* ============================================================
+       2. VIDEO-LIKE DYNAMIC LOGIN SCREEN (STRICT ENGLISH INPUTS)
+       ============================================================ */
+    #loginScreen {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      background: #040c1a;
+    }
+    #loginVideoCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+    .login-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(6, 20, 42, 0.25) 0%, rgba(4, 11, 24, 0.82) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .login-card {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(11, 24, 46, 0.74);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(234, 179, 8, 0.30);
+      border-radius: 26px;
+      padding: 34px 30px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255,255,255,0.12);
+      text-align: center;
+      color: #f8fafc;
+    }
+    .brand-logo-wrap {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(14, 42, 82, 0.9), rgba(7, 19, 38, 0.95));
+      border: 1.5px solid rgba(234, 179, 8, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.35);
+      overflow: hidden;
+      padding: 6px;
+    }
+    .brand-logo-wrap img, .brand-logo-wrap svg { width: 100%; height: 100%; object-fit: contain; }
+    .login-card h1 { font-size: 21px; font-weight: 800; margin-bottom: 6px; color: #fff; }
+    .login-card p.sub { font-size: 12.5px; color: #cbd5e1; margin-bottom: 22px; line-height: 1.7; }
+
+    .form-group { text-align: right; margin-bottom: 15px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); }
+    .login-card .form-group label { color: #cbd5e1; }
+    .input, select.input, textarea.input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .login-card .input {
+      background: rgba(7, 16, 33, 0.85);
+      border-color: rgba(148, 163, 184, 0.35);
+      color: #f8fafc;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      letter-spacing: 0.4px;
+    }
+    .input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .shake-input {
+      animation: shakeX 0.35s ease;
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) !important;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .lang-warning {
+      display: none;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      color: #fecaca;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.7;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+    .lang-warning.show { display: block; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.12s, filter 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #1d4ed8); color: #fff; box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.55); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-gold { background: linear-gradient(135deg, #ca8a04, #eab308); color: #0f172a; font-weight: 800; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-warning { background: #d97706; color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-purple { background: #7c3aed; color: #fff; }
+    .btn-outline { background: var(--surface-solid); border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--primary-soft); border-color: var(--primary); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed !important; }
+
+    /* ============================================================
+       3. APP SHELL, SIDEBAR & TOPBAR
+       ============================================================ */
+    #appShell { display: none; min-height: 100vh; }
+    .sidebar {
+      position: fixed;
+      top: 0; right: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      border-left: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+    .sidebar-header {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sidebar-logo {
+      width: 46px; height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #0b1e3b, #14325c);
+      border: 1px solid rgba(234, 179, 8, 0.5);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; overflow: hidden; padding: 4px;
+    }
+    .sidebar-logo img, .sidebar-logo svg { width: 100%; height: 100%; object-fit: contain; }
+    .sidebar-nav {
+      flex: 1; overflow-y: auto; padding: 12px 10px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 12px;
+      font-size: 13px; font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.15s;
+      border: 1px solid transparent; background: transparent;
+      width: 100%; text-align: right;
+    }
+    .nav-item:hover { background: var(--primary-soft); color: var(--primary); }
+    .nav-item.active {
+      background: linear-gradient(135deg, #0284c7, #1e40af);
+      color: #fff;
+      border-color: rgba(234, 179, 8, 0.35);
+      box-shadow: 0 8px 20px -8px rgba(2, 132, 199, 0.65);
+    }
+    .sidebar-footer { padding: 12px; border-top: 1px solid var(--border-soft); font-size: 12px; }
+
+    .main-area { margin-right: var(--sidebar-w); min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30; min-height: var(--topbar-h);
+      background: var(--surface); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    .date-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px;
+    }
+    .date-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--surface-solid); border: 1px solid var(--border);
+      border-radius: 10px; padding: 4px 8px;
+    }
+    .date-pill select { border: none; background: transparent; font-size: 13px; font-weight: 600; outline: none; padding: 2px; }
+
+    .content { padding: 18px; flex: 1; max-width: 1540px; width: 100%; margin: 0 auto; }
+
+    .card {
+      background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .card-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .grid { display: grid; gap: 14px; }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border-soft);
+      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .kpi-value { font-size: 20px; font-weight: 900; margin: 8px 0 4px; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-muted); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-yellow { background: var(--warning-soft); color: var(--warning); border: 1px solid rgba(251,191,36,0.4); }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); border: 1px solid rgba(56,189,248,0.4); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid rgba(167,139,250,0.4); }
+    .badge-green { background: var(--success-soft); color: var(--success); border: 1px solid rgba(52,211,153,0.4); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(248,113,113,0.4); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(234,179,8,0.45); }
+    .badge-gray { background: var(--surface-soft); color: var(--text-muted); border: 1px solid var(--border); }
+
+    .subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-solid); font-size: 13px; font-weight: 600; color: var(--text-muted);
+    }
+    .tab-btn.active { background: var(--primary-dark); color: #fff; border-color: var(--primary); }
+
+    .stepper { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .step-dot {
+      padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: 700;
+      background: var(--surface-soft); color: var(--text-muted); border: 1px solid var(--border-soft);
+    }
+    .step-dot.done { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+    .step-dot.current { background: var(--primary-dark); color: #fff; border-color: var(--primary); }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(6px);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface-solid); border: 1px solid var(--border);
+      border-radius: 20px; width: 100%; max-width: 880px; max-height: 90vh;
+      overflow-y: auto; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    #toastContainer { position: fixed; bottom: 80px; left: 18px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      background: var(--surface-solid); border-right: 4px solid var(--gold);
+      padding: 12px 16px; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      font-size: 13px; font-weight: 600; min-width: 240px; max-width: 360px;
+    }
+
+    #floatingAiBtn {
+      position: fixed; bottom: 24px; left: 24px; z-index: 50;
+      width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid rgba(234,179,8,0.6);
+      background: linear-gradient(135deg, #0284c7, #6d28d9); color: #fff; font-size: 24px;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.5); display: none; align-items: center; justify-content: center;
+    }
+
+    .mobile-bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--surface-solid); border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 45; justify-content: space-around;
+    }
+    .mobile-bottom-nav button {
+      background: transparent; border: none; display: flex; flex-direction: column; align-items: center;
+      gap: 2px; font-size: 11px; font-weight: 600; color: var(--text-muted); padding: 4px 8px; border-radius: 10px;
+    }
+    .mobile-bottom-nav button.active { color: var(--primary); background: var(--primary-soft); }
+
+    /* ============================================================
+       4. ADVANCED INTERACTIVE BIRTHDAY CELEBRATION STUDIO
+       ============================================================ */
+    #birthdayModal {
+      position: fixed; inset: 0; z-index: 300;
+      color: #fff; display: none; flex-direction: column; align-items: center; justify-content: flex-start;
+      overflow-y: auto; padding: 20px 16px 40px; text-align: center;
+      transition: background 0.5s ease;
+    }
+    #birthdayModal.open { display: flex; }
+    #birthdayModal.bday-theme-gold { background: radial-gradient(ellipse at top, #3b2809 0%, #140f08 45%, #060913 100%); }
+    #birthdayModal.bday-theme-galaxy { background: radial-gradient(ellipse at top, #31105c 0%, #111336 50%, #050714 100%); }
+    #birthdayModal.bday-theme-marine { background: radial-gradient(ellipse at top, #0c4a6e 0%, #08203e 50%, #040d1c 100%); }
+
+    #fireworksCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .bday-stage {
+      position: relative; z-index: 6; width: 100%; max-width: 780px;
+      background: rgba(10, 18, 36, 0.62); backdrop-filter: blur(18px);
+      border: 1px solid rgba(250, 204, 21, 0.35); border-radius: 26px;
+      padding: 24px 22px; box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+      margin-top: 10px;
+    }
+    .balloon {
+      position: fixed; bottom: -100px; width: 54px; height: 68px; border-radius: 50%;
+      cursor: pointer; z-index: 4; animation: floatUp 8s linear infinite;
+      box-shadow: inset -8px -10px 18px rgba(0,0,0,0.28), 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .balloon::after {
+      content: ''; position: absolute; bottom: -26px; left: 50%; width: 2px; height: 28px;
+      background: rgba(255,255,255,0.55);
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(-4deg); opacity: 0.95; }
+      100% { transform: translateY(-120vh) rotate(6deg); opacity: 0.9; }
+    }
+
+    /* Upgraded 3D Multi-Tier Celebration Cake */
+    .cake-3d {
+      margin: 18px auto 12px; display: inline-flex; flex-direction: column; align-items: center;
+      position: relative; filter: drop-shadow(0 18px 26px rgba(0,0,0,0.55));
+    }
+    .candles { display: flex; gap: 16px; margin-bottom: -6px; z-index: 5; }
+    .candle {
+      width: 11px; height: 38px; border-radius: 4px; position: relative; cursor: pointer;
+      background: repeating-linear-gradient(45deg, #fef08a, #fef08a 5px, #f59e0b 5px, #f59e0b 10px);
+      box-shadow: inset -2px 0 4px rgba(0,0,0,0.25);
+    }
+    .flame {
+      position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+      width: 14px; height: 22px;
+      background: radial-gradient(circle at 50% 72%, #fffbeb 0%, #fde047 35%, #f97316 72%, rgba(239,68,68,0.85) 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 18px 4px rgba(251, 191, 36, 0.7);
+      animation: flicker 0.3s infinite alternate;
+    }
+    .smoke {
+      display: none; position: absolute; top: -28px; left: 50%; transform: translateX(-50%);
+      width: 10px; height: 22px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(226,232,240,0.7), transparent);
+      animation: smokeRise 1.2s ease-out forwards;
+    }
+    .candle.blown .flame { display: none; }
+    .candle.blown .smoke { display: block; }
+    @keyframes flicker { from { transform: translateX(-50%) scale(1) rotate(-2deg); } to { transform: translateX(-50%) scale(1.12, 0.92) rotate(2deg); } }
+    @keyframes smokeRise { 0% { opacity: 0.9; transform: translate(-50%, 0) scale(0.8); } 100% { opacity: 0; transform: translate(-50%, -26px) scale(2.1); } }
+
+    .tier-top {
+      width: 140px; height: 48px; border-radius: 14px 14px 6px 6px; z-index: 4;
+      background: linear-gradient(180deg, #fff7ed 0%, #fde68a 26%, #f59e0b 100%);
+      border-top: 8px solid #fffbeb;
+      position: relative;
+      box-shadow: inset 0 -6px 12px rgba(120, 53, 15, 0.25);
+    }
+    .tier-mid {
+      width: 196px; height: 56px; border-radius: 16px 16px 8px 8px; margin-top: -4px; z-index: 3;
+      background: linear-gradient(180deg, #fdf2f8 0%, #f472b6 30%, #be185d 100%);
+      border-top: 9px solid #fff;
+      box-shadow: inset 0 -8px 14px rgba(80, 7, 36, 0.3);
+      display: flex; align-items: center; justify-content: space-around; padding: 0 16px;
+    }
+    .tier-bot {
+      width: 254px; height: 64px; border-radius: 18px 18px 10px 10px; margin-top: -4px; z-index: 2;
+      background: linear-gradient(180deg, #e0f2fe 0%, #0284c7 35%, #1e3a8a 100%);
+      border-top: 10px solid #f8fafc;
+      box-shadow: inset 0 -10px 16px rgba(15, 23, 42, 0.45);
+      display: flex; align-items: center; justify-content: space-around; padding: 0 22px;
+    }
+    .cake-pearl { width: 8px; height: 8px; border-radius: 50%; background: #fef08a; box-shadow: 0 0 6px #fde047; }
+    .cake-plate {
+      width: 290px; height: 16px; border-radius: 50%; margin-top: -4px; z-index: 1;
+      background: linear-gradient(90deg, #94a3b8, #f8fafc, #eab308, #f8fafc, #94a3b8);
+    }
+
+    .bday-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0; }
+    .bday-msg-box {
+      width: 100%; min-height: 92px; padding: 12px 14px; border-radius: 14px;
+      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fef9c3; font-size: 13.5px; line-height: 1.9; text-align: center; resize: vertical;
+    }
+    .gift-btn {
+      font-size: 40px; background: rgba(250, 204, 21, 0.14);
+      border: 2px dashed #fde047; border-radius: 16px; padding: 8px 20px;
+      color: #fff; cursor: pointer; transition: transform 0.2s;
+    }
+    .gift-btn:hover { transform: scale(1.08); }
+
+    /* Print Area */
+    #printArea { display: none; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #printArea, #printArea * { visibility: visible !important; }
+      #printArea {
+        display: block !important; position: absolute; inset: 0;
+        background: #fff !important; color: #000 !important; padding: 16px;
+      }
+      #printArea table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12px; }
+      #printArea th, #printArea td { border: 1px solid #333; padding: 6px 8px; color: #000 !important; }
+    }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .sidebar { transform: translateX(100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-area { margin-right: 0; padding-bottom: 76px; }
+      .mobile-bottom-nav { display: flex; }
+      #floatingAiBtn { bottom: 78px; left: 14px; width: 48px; height: 48px; font-size: 20px; }
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    .mobile-menu-btn { display: none; }
+    @media (max-width: 820px) { .mobile-menu-btn { display: inline-flex; } }
+
+    .section-view { display: none; }
+    .section-view.active { display: block; }
+    .alert-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .alert-pill { padding: 8px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .chat-box {
+      height: 310px; overflow-y: auto; background: var(--surface-soft);
+      border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;
+    }
+    .chat-msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; }
+    .chat-msg.user { align-self: flex-start; background: var(--primary-dark); color: #fff; }
+    .chat-msg.ai { align-self: flex-end; background: var(--surface-solid); border: 1px solid var(--border); }
+  </style>
+</head>
+<body class="theme-sapphire">
+  <div id="smartCursorBadge"></div>
+  <div id="toastContainer"></div>
+
+  <!-- ============================================================
+       LOGIN SCREEN — VIDEO-LIKE CANVAS + STRICT ENGLISH-ONLY INPUTS
+       ============================================================ -->
+  <section id="loginScreen">
+    <canvas id="loginVideoCanvas"></canvas>
+    <div class="login-vignette"></div>
+    <div class="login-card">
+      <div class="brand-logo-wrap js-brand-logo"></div>
+      <h1>سامانه جامع تراز ۳۶۰</h1>
+      <p class="sub">شرکت تولیدی رزین پارس پامچال<br/>تولیدکننده تخصصی رنگ‌های صنعتی، دریایی و تینر</p>
+
+      <div id="loginLangWarning" class="lang-warning">
+        ⚠️ لطفاً زبان کیبورد را روی انگلیسی (EN) قرار دهید؛ ورود نام کاربری و رمز عبور فقط با حروف و اعداد انگلیسی مجاز است.
+      </div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label for="loginUser">نام کاربری (فقط انگلیسی)</label>
+          <input id="loginUser" class="input" type="text" dir="ltr" inputmode="latin" placeholder="Username (EN)" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">رمز عبور (فقط انگلیسی)</label>
+          <input id="loginPass" class="input" type="password" dir="ltr" inputmode="latin" placeholder="Password (EN)" required />
+        </div>
+        <div id="loginError" style="color:#f87171;font-size:12.5px;font-weight:700;margin-bottom:12px;min-height:18px;"></div>
+        <button type="submit" class="btn btn-gold" style="width:100%;padding:12px;font-size:14px;" data-cursor="action">ورود امن به سامانه</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MAIN APPLICATION SHELL
+       ============================================================ -->
+  <div id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo js-brand-logo"></div>
+        <div>
+          <div style="font-weight:800;font-size:15px;">تراز ۳۶۰</div>
+          <div style="font-size:11px;color:var(--gold);font-weight:600;">شرکت تولیدی رزین پارس پامچال</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-sec="dashboard">📊 داشبورد مدیریتی</button>
+        <button class="nav-item" data-sec="sales">🧾 فروش، پیش‌فاکتور و رهگیری بار</button>
+        <button class="nav-item" data-sec="journal">📒 ثبت سند و دفتر روزنامه</button>
+        <button class="nav-item" data-sec="ledger">📚 دفتر کل و تراز ۶ ستونی</button>
+        <button class="nav-item" data-sec="statements">🏛️ صورت‌های مالی و بستن حساب</button>
+        <button class="nav-item" data-sec="costing">🏭 بهای تمام شده (BOM) و انبار</button>
+        <button class="nav-item" data-sec="checks">🔔 چک‌ها و سنی مطالبات</button>
+        <button class="nav-item" data-sec="hr">👥 پرسنل، حقوق و دیسکت‌ها</button>
+        <button class="nav-item" data-sec="whatif">🎛️ شبیه‌ساز What-If و سر به سر</button>
+        <button class="nav-item" data-sec="aicfo" data-cursor="ai">🤖 دستیار هوشمند نقدینگی (AI CFO)</button>
+        <button class="nav-item" data-sec="settings">⚙️ تنظیمات، لوگو و بکاپ</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span id="currentUserBadge" class="badge badge-gold">کاربر</span>
+          <button class="btn btn-outline btn-sm" onclick="logout()">خروج</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn btn-outline btn-sm mobile-menu-btn" onclick="toggleSidebar()">☰ منو</button>
+          <div>
+            <div style="font-weight:800;font-size:15px;" id="pageTitle">داشبورد مدیریتی</div>
+            <div style="font-size:11.5px;color:var(--text-muted);">شرکت تولیدی رزین پارس پامچال (رنگ‌های صنعتی، دریایی و تینر)</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-outline btn-sm" id="currencyBtn" onclick="toggleCurrency()" data-cursor="money">واحد: تومان</button>
+          <select id="themeSelect" class="input" style="width:auto;padding:6px 10px;font-size:12.5px;" onchange="applyTheme(this.value)">
+            <option value="sapphire">🎨 سرمه‌ای سازمانی</option>
+            <option value="steel">🌤️ آبی فولادی ملایم</option>
+            <option value="carbon">🌑 کربنی شب</option>
+          </select>
+          <button class="btn btn-outline btn-sm" id="bgAnimBtn" onclick="toggleBgAnim()">🌊 پویایی: فعال</button>
+          <button class="btn btn-outline btn-sm" id="alarmBellBtn" onclick="openAlarmModal()" data-cursor="alarm">🔔 <span id="alarmCount" class="badge badge-red">0</span></button>
+        </div>
+      </header>
+
+      <div class="date-bar">
+        <span style="font-weight:700;">📅 بازه گزارش‌گیری روزانه:</span>
+        <div class="date-pill">
+          <span>از:</span>
+          <select id="fromY"></select>/<select id="fromM"></select>/<select id="fromD"></select>
+        </div>
+        <div class="date-pill">
+          <span>تا:</span>
+          <select id="toY"></select>/<select id="toM"></select>/<select id="toD"></select>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="applyDateFilter()">اعمال فیلتر</button>
+        <button class="btn btn-outline btn-sm" onclick="setPresetRange('1403/08/05','1405/09/07')">۵ آبان ۱۴۰۳ الی ۷ آذر ۱۴۰۵</button>
+        <button class="btn btn-outline btn-sm" onclick="setPresetRange('1403/01/01','1406/12/29')">همه دوره‌ها</button>
+      </div>
+
+      <main class="content">
+        <!-- 1. DASHBOARD -->
+        <section id="sec-dashboard" class="section-view active">
+          <div id="smartAlertsBanner" class="alert-strip"></div>
+          <div class="grid grid-4" id="kpiGrid"></div>
+
+          <div class="grid grid-2" style="margin-top:14px;">
+            <div class="card" data-cursor="chart">
+              <div class="card-header"><div class="card-title">📈 روند درآمد، هزینه و سود خالص</div></div>
+              <canvas id="trendChart" height="190"></canvas>
+            </div>
+            <div class="card" data-cursor="chart">
+              <div class="card-header"><div class="card-title">🍩 ترکیب بهای تمام شده و هزینه‌ها</div></div>
+              <canvas id="costChart" height="190"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">🧠 پنل تحلیل هوشمند نسبت‌های مالی</div></div>
+            <div class="grid grid-4" id="ratiosGrid"></div>
+          </div>
+        </section>
+
+        <!-- 2. SALES, PROFORMA, WORKFLOW, CARGO TRACKING & 1% COMMISSION -->
+        <section id="sec-sales" class="section-view">
+          <div class="subtabs">
+            <button class="tab-btn active" onclick="switchSalesTab('proformas', this)">📋 لیست پیش‌فاکتورها و گردش کار</button>
+            <button class="tab-btn" onclick="switchSalesTab('newProforma', this)">➕ صدور پیش‌فاکتور جدید (محاسبه‌گر دانسیته)</button>
+            <button class="tab-btn" onclick="switchSalesTab('tracking', this)">🚚 داشبورد رهگیری وضعیت بار</button>
+            <button class="tab-btn" onclick="switchSalesTab('commission', this)">💰 پورسانت فروش (۱٪ بدون ارزش افزوده)</button>
+          </div>
+
+          <div id="sales-proformas" class="card">
+            <div class="card-header">
+              <div class="card-title">مدیریت پیش‌فاکتور، مجوز تولید، مجوز خروج و فاکتور نهایی</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="badge badge-yellow">۱. پیش‌فاکتور</span>
+                <span class="badge badge-blue">۲. مجوز تولید</span>
+                <span class="badge badge-purple">۳. مجوز خروج</span>
+                <span class="badge badge-green">۴. فاکتور نهایی</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>کد پیگیری</th><th>تاریخ</th><th>مشتری / شرکت</th><th>فروشنده</th><th>اقلام</th><th>جمع کل (با ۱۰٪ مالیات)</th><th>وضعیت</th><th>عملیات</th></tr>
+                </thead>
+                <tbody id="proformaListBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="sales-newProforma" class="card" style="display:none;">
+            <div class="card-header"><div class="card-title">صدور پیش‌فاکتور رسمی — محاسبه‌گر هوشمند دانسیته و ظرف</div></div>
+            <div class="grid grid-3" style="margin-bottom:14px;">
+              <div class="form-group"><label>نام مشتری / شرکت</label><input id="pfCustomer" class="input" placeholder="مثلاً: شرکت کشتی‌سازی خلیج فارس" /></div>
+              <div class="form-group"><label>تاریخ شمسی (YYYY/MM/DD)</label><input id="pfDate" class="input" value="1405/08/15" /></div>
+              <div class="form-group"><label>کارشناس فروش</label><input id="pfSeller" class="input" value="واحد فروش (sales)" /></div>
+            </div>
+
+            <div class="card" style="background:var(--surface-soft);padding:14px;">
+              <div style="font-weight:700;margin-bottom:10px;font-size:13.5px;">افزودن ردیف کالا (رنگ تک‌جزئی / دوجزئی A&amp;B / تینر)</div>
+              <div class="grid grid-4">
+                <div class="form-group">
+                  <label>نوع محصول</label>
+                  <select id="pfProdType" class="input" onchange="onProdTypeChange()">
+                    <option value="paint2">رنگ دوجزئی (A&amp;B) — کیلوگرم</option>
+                    <option value="paint1">رنگ تک‌جزئی — کیلوگرم</option>
+                    <option value="thinner">تینر — لیتر</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>کد پایه</label><input id="pfBaseCode" class="input" value="365" oninput="updateLiveItemCalc()" /></div>
+                <div class="form-group"><label>شماره رال / مدل</label><input id="pfRal" class="input" value="1021" oninput="updateLiveItemCalc()" /></div>
+                <div class="form-group"><label>توضیحات محصول</label><input id="pfDesc" class="input" value="رویه اپوکسی پلی اورتان رال 1021" /></div>
+              </div>
+              <div class="grid grid-4">
+                <div class="form-group"><label>دانسیته</label><input id="pfDensity" class="input" type="number" step="0.01" value="1.35" oninput="updateLiveItemCalc()" /></div>
+                <div class="form-group">
+                  <label>ظرف</label>
+                  <select id="pfContainer" class="input" onchange="updateLiveItemCalc()">
+                    <option value="C">حلب (C) — ۲۰ لیتر</option>
+                    <option value="TCP10">دبه ۱۰ لیتری (TCP10) — ۱۰ لیتر</option>
+                    <option value="G">گالن (G) — ۴ لیتر</option>
+                    <option value="TCP4">دبه ۴ لیتری (TCP4) — ۴ لیتر</option>
+                    <option value="Q">کوارت (Q) — ۱ لیتر</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>تعداد ظرف</label><input id="pfQty" class="input" type="number" min="1" value="10" oninput="updateLiveItemCalc()" /></div>
+                <div class="form-group"><label id="pfPriceLabel">فی کیلو (تومان)</label><input id="pfUnitPrice" class="input" type="number" value="420000" oninput="updateLiveItemCalc()" /></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;">
+                <div id="liveCalcPreview" class="badge badge-blue" style="font-size:12px;padding:7px 12px;"></div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="addDraftProformaItem()">➕ افزودن به پیش‌فاکتور</button>
+              </div>
+            </div>
+
+            <div class="table-wrap" style="margin-top:12px;">
+              <table>
+                <thead>
+                  <tr><th>کد محصول</th><th>توضیحات محصول</th><th>دانسیته</th><th>ظرف</th><th>تعداد</th><th>هر واحد کیلو / هر واحد لیتر</th><th>فی کیلو / فی لیتر</th><th>مبلغ کل</th><th>حذف</th></tr>
+                </thead>
+                <tbody id="draftItemsBody"></tbody>
+              </table>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:14px;gap:12px;">
+              <div id="draftTotalsBox" style="font-size:13.5px;font-weight:700;"></div>
+              <button class="btn btn-success" onclick="saveNewProforma()">💾 ثبت پیش‌فاکتور</button>
+            </div>
+          </div>
+
+          <div id="sales-tracking" class="card" style="display:none;">
+            <div class="card-header">
+              <div class="card-title">🚚 داشبورد رهگیری وضعیت بار (مشتری‌محور)</div>
+              <input id="cargoSearch" class="input" style="max-width:300px;" placeholder="جستجوی نام مشتری، شرکت یا کد پیگیری..." oninput="renderCargoTracking()" />
+            </div>
+            <div id="cargoTrackingList" class="grid grid-2"></div>
+          </div>
+
+          <div id="sales-commission" class="card" style="display:none;">
+            <div class="card-header"><div class="card-title">💰 گزارش پورسانت فروش — دقیقاً ۱٪ از مبلغ پایه فروش بدون ۱۰٪ ارزش افزوده</div></div>
+            <div id="commissionSummary" class="grid grid-3" style="margin-bottom:14px;"></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>شماره فاکتور</th><th>تاریخ</th><th>مشتری</th><th>فروشنده</th><th>مبلغ کل (با ۱۰٪ مالیات)</th><th>مبلغ پایه (بدون ۱۰٪ مالیات)</th><th>پورسانت ۱٪</th></tr></thead>
+                <tbody id="commissionBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. JOURNAL & VOUCHER ENTRY -->
+        <section id="sec-journal" class="section-view">
+          <div class="card">
+            <div class="card-header"><div class="card-title">➕ ثبت سند حسابداری جدید (دوبل تراز)</div></div>
+            <div class="grid grid-3" style="margin-bottom:10px;">
+              <div class="form-group"><label>تاریخ سند (شمسی)</label><input id="vDate" class="input" value="1405/08/20" /></div>
+              <div class="form-group"><label>شرح کلی سند</label><input id="vDesc" class="input" placeholder="مثلاً: خرید رزین اپوکسی از تامین‌کننده" /></div>
+              <div class="form-group" style="display:flex;align-items:flex-end;"><button class="btn btn-outline" onclick="addVoucherRow()">➕ افزودن ردیف</button></div>
+            </div>
+            <div class="table-wrap">
+              <table class="acc-table">
+                <colgroup><col style="width:32%;" /><col style="width:26%;" /><col style="width:18%;" /><col style="width:18%;" /><col style="width:6%;" /></colgroup>
+                <thead><tr><th>حساب (کدینگ ۴ سطحی)</th><th>شرح ردیف</th><th class="num-col">بدهکار</th><th class="num-col">بستانکار</th><th></th></tr></thead>
+                <tbody id="voucherEntryBody"></tbody>
+                <tfoot><tr><td colspan="2">جمع کل سند (تراز بودن الزامی است)</td><td class="num-col" id="vTotalDr">0</td><td class="num-col" id="vTotalCr">0</td><td id="vBalIcon">⚖️</td></tr></tfoot>
+              </table>
+            </div>
+            <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+              <button class="btn btn-primary" onclick="postNewVoucher()">💾 ثبت قطعی سند در دفتر روزنامه</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📒 دفتر روزنامه (ترازبندی دقیق ستون بدهکار و بستانکار)</div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-outline btn-sm" onclick="exportJournalCSV()">📥 خروجی اکسل CSV</button>
+                <button class="btn btn-outline btn-sm" onclick="printJournal()" data-cursor="print">🖨️ چاپ دفتر روزنامه</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="acc-table">
+                <colgroup><col style="width:9%;" /><col style="width:12%;" /><col style="width:23%;" /><col style="width:24%;" /><col style="width:16%;" /><col style="width:16%;" /></colgroup>
+                <thead><tr><th>شماره سند</th><th>تاریخ</th><th>حساب</th><th>شرح</th><th class="num-col">بدهکار</th><th class="num-col">بستانکار</th></tr></thead>
+                <tbody id="journalBody"></tbody>
+                <tfoot><tr><td colspan="4">جمع کل دفتر روزنامه در بازه انتخابی</td><td class="num-col" id="jSumDr">0</td><td class="num-col" id="jSumCr">0</td></tr></tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. GENERAL LEDGER & 6-COLUMN TRIAL BALANCE -->
+        <section id="sec-ledger" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📚 دفتر کل حساب‌ها</div>
+              <select id="glAccountSelect" class="input" style="max-width:320px;" onchange="renderLedgerAndTB()"></select>
+            </div>
+            <div class="table-wrap">
+              <table class="acc-table">
+                <colgroup><col style="width:10%;" /><col style="width:13%;" /><col style="width:29%;" /><col style="width:16%;" /><col style="width:16%;" /><col style="width:16%;" /></colgroup>
+                <thead><tr><th>سند</th><th>تاریخ</th><th>شرح</th><th class="num-col">بدهکار</th><th class="num-col">بستانکار</th><th class="num-col">مانده</th></tr></thead>
+                <tbody id="glBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">⚖️ تراز آزمایشی ۶ ستونی</div>
+              <button class="btn btn-outline btn-sm" onclick="exportTrialBalanceCSV()">📥 خروجی CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table class="acc-table" style="min-width:920px;">
+                <colgroup><col style="width:10%;" /><col style="width:24%;" /><col style="width:11%;" /><col style="width:11%;" /><col style="width:11%;" /><col style="width:11%;" /><col style="width:11%;" /><col style="width:11%;" /></colgroup>
+                <thead>
+                  <tr><th>کد</th><th>نام حساب</th><th class="num-col">گردش بدهکار</th><th class="num-col">گردش بستانکار</th><th class="num-col">مانده بدهکار</th><th class="num-col">مانده بستانکار</th><th class="num-col">تراز کل بد</th><th class="num-col">تراز کل بس</th></tr>
+                </thead>
+                <tbody id="tbBody"></tbody>
+                <tfoot id="tbFoot"></tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. FINANCIAL STATEMENTS & YEAR-END CLOSING -->
+        <section id="sec-statements" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🏛️ صورت سود و زیان و ترازنامه رسمی</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-warning btn-sm" onclick="runYearEndClosing()">🔒 بستن حساب‌های پایان سال و صدور سند افتتاحیه</button>
+                <button class="btn btn-outline btn-sm" onclick="printStatements()" data-cursor="print">🖨️ چاپ رسمی صورت‌های مالی</button>
+              </div>
+            </div>
+            <div class="grid grid-2">
+              <div class="card" style="background:var(--surface-soft);">
+                <div class="card-title" style="margin-bottom:10px;">📊 صورت سود و زیان</div>
+                <div id="incomeStatementBox"></div>
+              </div>
+              <div class="card" style="background:var(--surface-soft);">
+                <div class="card-title" style="margin-bottom:10px;">⚖️ ترازنامه (دارایی‌ها = بدهی‌ها + حقوق صاحبان سهام)</div>
+                <div id="balanceSheetBox"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. INDUSTRIAL COSTING (BOM) & INVENTORY -->
+        <section id="sec-costing" class="section-view">
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header"><div class="card-title">🧪 محاسبه‌گر بهای تمام شده رنگ‌های صنعتی و دریایی (BOM)</div></div>
+              <div class="grid grid-2">
+                <div class="form-group"><label>نام فرمول محصول</label><input id="bomName" class="input" value="رویه اپوکسی دریایی 365-1021" /></div>
+                <div class="form-group"><label>دانسیته</label><input id="bomDensity" class="input" type="number" step="0.01" value="1.35" oninput="calcBOM()" /></div>
+                <div class="form-group"><label>رزین و هاردنر (تومان/کیلو)</label><input id="bomResin" class="input" type="number" value="185000" oninput="calcBOM()" /></div>
+                <div class="form-group"><label>پیگمنت و حلال (تومان/کیلو)</label><input id="bomPigment" class="input" type="number" value="65000" oninput="calcBOM()" /></div>
+                <div class="form-group"><label>دستمزد مستقیم و سربار (تومان/کیلو)</label><input id="bomOverhead" class="input" type="number" value="42000" oninput="calcBOM()" /></div>
+                <div class="form-group"><label>بسته‌بندی و درصد ضایعات (%)</label><input id="bomWaste" class="input" type="number" value="4" oninput="calcBOM()" /></div>
+                <div class="form-group"><label>قیمت فروش پیشنهادی (تومان/کیلو)</label><input id="bomSell" class="input" type="number" value="420000" oninput="calcBOM()" /></div>
+              </div>
+              <div id="bomResult" class="card" style="background:var(--primary-soft);margin-top:8px;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📦 کاردکس انبار (میانگین موزون / FIFO)</div>
+                <select id="invMethod" class="input" style="max-width:160px;" onchange="renderInventory()">
+                  <option value="WA">میانگین موزون</option>
+                  <option value="FIFO">FIFO</option>
+                </select>
+              </div>
+              <div class="grid grid-3" style="margin-bottom:10px;">
+                <select id="invItemSelect" class="input"></select>
+                <input id="invQty" class="input" type="number" placeholder="تعداد/کیلو" value="50" />
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-success btn-sm" onclick="recordInventoryMove('in')">رسید (+)</button>
+                  <button class="btn btn-danger btn-sm" onclick="recordInventoryMove('out')">حواله (-)</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>کد کالا</th><th>نام کالا</th><th>موجودی</th><th>بهای واحد</th><th>ارزش کل</th></tr></thead>
+                  <tbody id="invBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. CHECKS & AR AGING -->
+        <section id="sec-checks" class="section-view">
+          <div class="card">
+            <div class="card-header"><div class="card-title">🔔 کارتابل چک‌های صیادی (دریافتنی و پرداختنی)</div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>نوع</th><th>شماره صیادی</th><th>طرف حساب</th><th>سررسید</th><th>مبلغ</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+                <tbody id="checksBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">⏳ گزارش سنی مطالبات مشتریان (۳۰ / ۶۰ / ۹۰+ روز)</div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>نام مشتری / شرکت</th><th>۰ تا ۳۰ روز</th><th>۳۱ تا ۶۰ روز</th><th>۶۱ تا ۹۰ روز</th><th>بالای ۹۰ روز</th><th>جمع کل</th></tr></thead>
+                <tbody id="agingBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. HR, PAYROLL, BIRTHDAY STUDIO & STATUTORY DISKETTES -->
+        <section id="sec-hr" class="section-view">
+          <div class="subtabs">
+            <button class="tab-btn active" onclick="switchHrTab('personnel', this)">👥 پرسنل، قراردادها و تولدها</button>
+            <button class="tab-btn" onclick="switchHrTab('payroll', this)">💵 حقوق، کارکرد، مرخصی، عیدی و سنوات</button>
+            <button class="tab-btn" onclick="switchHrTab('diskettes', this)">💾 دیسکت بیمه، بانک و سامانه مودیان</button>
+          </div>
+
+          <div id="hr-personnel" class="card">
+            <div class="card-header"><div class="card-title">فهرست پرسنل شرکت رزین پارس پامچال و یادآور قرارداد و تولد</div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>نام و نام خانوادگی</th><th>سمت</th><th>شماره بیمه</th><th>تاریخ تولد</th><th>پایان قرارداد</th><th>شبا / بانک</th><th>عملیات</th></tr></thead>
+                <tbody id="hrBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="hr-payroll" class="card" style="display:none;">
+            <div class="card-header">
+              <div class="card-title">محاسبه جامع حقوق و دستمزد، مرخصی، عیدی و سنوات</div>
+              <button class="btn btn-primary btn-sm" onclick="postPayrollVoucher()">📒 صدور سند حقوق در دفتر روزنامه</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>پرسنل</th><th>کارکرد (روز)</th><th>مرخصی (روز)</th><th>اضافه‌کار (ساعت)</th><th>حقوق و مزایا</th><th>بیمه ۷٪ + مالیات</th><th>خالص پرداختی</th><th>ذخیره عیدی</th><th>ذخیره سنوات</th><th>فیش</th></tr>
+                </thead>
+                <tbody id="payrollBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="hr-diskettes" class="card" style="display:none;">
+            <div class="grid grid-3">
+              <div class="card" style="background:var(--surface-soft);">
+                <div class="card-title" style="margin-bottom:10px;">🏥 دیسکت بیمه تأمین اجتماعی</div>
+                <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">تولید فایل‌های استاندارد DSKKAR و DSKWOR آماده بارگذاری در پرتال تأمین اجتماعی.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" onclick="downloadBimehFile('DSKKAR')">📥 دانلود DSKKAR</button>
+                  <button class="btn btn-success btn-sm" onclick="downloadBimehFile('DSKWOR')">📥 دانلود DSKWOR</button>
+                </div>
+              </div>
+              <div class="card" style="background:var(--surface-soft);">
+                <div class="card-title" style="margin-bottom:10px;">🏦 دیسکت پرداخت حقوق بانک‌ها</div>
+                <select id="bankSelect" class="input" style="margin-bottom:10px;">
+                  <option value="ملت">بانک ملت</option><option value="ملی">بانک ملی</option>
+                  <option value="سامان">بانک سامان</option><option value="صادرات">بانک صادرات</option>
+                </select>
+                <button class="btn btn-purple btn-sm" onclick="downloadBankDiskette()">📥 تولید دیسکت واریز گروهی بانک</button>
+              </div>
+              <div class="card" style="background:var(--surface-soft);">
+                <div class="card-title" style="margin-bottom:10px;">🧾 دیسکت سامانه مودیان مالیاتی</div>
+                <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">خروجی استاندارد صورتحساب‌های الکترونیکی نهایی (تایپ ۱ و ۲) با مالیات ۱۰٪.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-warning btn-sm" onclick="downloadMoadian('JSON')">📥 خروجی JSON مودیان</button>
+                  <button class="btn btn-outline btn-sm" onclick="downloadMoadian('CSV')">📥 خروجی CSV مودیان</button>
+                </div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:12px;">
+              <div class="card-title" style="margin-bottom:8px;">پیش‌نمایش فایل تولید شده</div>
+              <pre id="diskettePreview" style="background:var(--surface-soft);padding:12px;border-radius:10px;font-size:12px;overflow-x:auto;direction:ltr;text-align:left;max-height:220px;">برای مشاهده پیش‌نمایش، یکی از دکمه‌های بالا را کلیک کنید.</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. WHAT-IF SIMULATOR -->
+        <section id="sec-whatif" class="section-view">
+          <div class="card">
+            <div class="card-header"><div class="card-title">🎛️ شبیه‌ساز سناریو (What-If) و تحلیل نقطه سر به سر</div></div>
+            <div class="grid grid-3">
+              <div class="form-group"><label>تغییر قیمت مواد اولیه: <strong id="wiMatVal">0%</strong></label><input id="wiMat" type="range" min="-30" max="60" value="0" style="width:100%;" oninput="runWhatIf()" /></div>
+              <div class="form-group"><label>تغییر قیمت فروش رنگ: <strong id="wiPriceVal">0%</strong></label><input id="wiPrice" type="range" min="-20" max="50" value="0" style="width:100%;" oninput="runWhatIf()" /></div>
+              <div class="form-group"><label>تغییر هزینه‌های ثابت: <strong id="wiFixVal">0%</strong></label><input id="wiFix" type="range" min="-25" max="50" value="0" style="width:100%;" oninput="runWhatIf()" /></div>
+            </div>
+            <div class="grid grid-3" id="whatIfKPIs" style="margin:12px 0;"></div>
+            <canvas id="whatIfChart" height="120" data-cursor="chart"></canvas>
+          </div>
+        </section>
+
+        <!-- 10. AI CFO & PAYMENT PRIORITIZATION -->
+        <section id="sec-aicfo" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🧠 صف هوشمند اولویت‌بندی پرداخت‌ها (امتیازدهی ۴ معیاره)</div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <label style="font-size:12.5px;font-weight:700;">بودجه قابل پرداخت امروز:</label>
+                <input id="aiBudgetInput" class="input" type="number" style="width:180px;" value="850000000" />
+                <button class="btn btn-primary btn-sm" onclick="renderPaymentQueue()">⚡ بهینه‌سازی بودجه</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>اولویت</th><th>شرح بدهی / چک</th><th>مبلغ</th><th>امتیاز AI</th><th>برچسب</th><th>دلیل اولویت</th><th>تصمیم بودجه</th><th>عملیات</th></tr></thead>
+                <tbody id="aiQueueBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" data-cursor="ai">
+            <div class="card-header"><div class="card-title">🤖 دستیار هوشمند مالی و حسابداری (AI CFO — آفلاین آنی + Gemini)</div></div>
+            <div class="chat-box" id="aiChatBox">
+              <div class="chat-msg ai">سلام! من دستیار هوشمند مالی «تراز ۳۶۰» برای شرکت تولیدی رزین پارس پامچال هستم. می‌توانید درباره وضعیت نقدینگی، چک‌های سررسید، سود خالص، پورسانت فروش یا سناریوهای پرداخت از من بپرسید.</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <input id="aiPromptInput" class="input" placeholder="سوال مالی یا حسابداری خود را بنویسید..." onkeydown="if(event.key==='Enter')sendAiMessage()" />
+              <button class="btn btn-primary" onclick="sendAiMessage()">ارسال</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. SETTINGS, CORPORATE LOGO UPLOAD, RBAC & BACKUP -->
+        <section id="sec-settings" class="section-view">
+          <div class="grid grid-3">
+            <div class="card">
+              <div class="card-header"><div class="card-title">🖼️ لوگوی رسمی شرکت پارس پامچال</div></div>
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+                <div class="brand-logo-wrap js-brand-logo" style="margin:0;width:68px;height:68px;"></div>
+                <div style="font-size:12px;color:var(--text-muted);line-height:1.7;">
+                  لوگوی اختصاصی پارس پامچال به صورت پیش‌فرض فعال است. در صورت تمایل می‌توانید فایل PNG یا JPG لوگوی رسمی شرکت را آپلود کنید تا در کل سامانه و چاپ‌ها جایگزین شود.
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <label class="btn btn-gold btn-sm" style="cursor:pointer;">📤 آپلود لوگوی رسمی<input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="uploadCustomLogo(event)" /></label>
+                <button class="btn btn-outline btn-sm" onclick="resetCustomLogo()">بازگشت به لوگوی پیش‌فرض</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title">🔐 سطوح دسترسی کاربران (RBAC)</div></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>نقش</th><th>نام کاربری</th><th>دسترسی</th></tr></thead>
+                  <tbody>
+                    <tr><td>ادمین</td><td class="num">admin</td><td>دسترسی کامل سیستم</td></tr>
+                    <tr><td>واحد مالی</td><td class="num">mobina</td><td>حسابداری، تبدیل پیش‌فاکتور به فاکتور، حقوق</td></tr>
+                    <tr><td>واحد فروش</td><td class="num">sales</td><td>پیش‌فاکتور، مجوز تولید/خروج، رهگیری بار</td></tr>
+                    <tr style="opacity:0.75;"><td>مدیریت (رزرو شده)</td><td><em>نسخه بعدی</em></td><td><span class="badge badge-gray">آماده فعال‌سازی</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title">💾 بکاپ و بازیابی اطلاعات (JSON)</div></div>
+              <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px;">تمامی تغییرات در مرورگر ذخیره می‌شوند. می‌توانید بکاپ JSON دانلود یا بازیابی کنید.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="exportBackupJSON()">📥 دانلود بکاپ JSON</button>
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">📤 بازیابی JSON<input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" /></label>
+                <button class="btn btn-danger btn-sm" onclick="resetDemoData()">🔄 بازنشانی نمونه</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">📜 تاریخچه تغییرات سیستم (Audit Log)</div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>زمان</th><th>کاربر</th><th>عملیات</th></tr></thead>
+                <tbody id="auditBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+      <button class="active" data-sec="dashboard">📊<span>داشبورد</span></button>
+      <button data-sec="sales">🧾<span>فروش</span></button>
+      <button data-sec="journal">📒<span>اسناد</span></button>
+      <button data-sec="hr">👥<span>پرسنل</span></button>
+      <button data-sec="aicfo">🤖<span>AI</span></button>
+    </nav>
+  </div>
+
+  <button id="floatingAiBtn" onclick="navigateTo('aicfo')" title="دستیار هوشمند مالی" data-cursor="ai">🤖</button>
+
+  <!-- Generic Detail Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title" id="detailModalTitle">جزئیات</div>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('detailModal')">✕ بستن</button>
+      </div>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ADVANCED INTERACTIVE BIRTHDAY CELEBRATION STUDIO
+       ============================================================ -->
+  <div id="birthdayModal" class="bday-theme-gold">
+    <canvas id="fireworksCanvas"></canvas>
+    <div class="bday-stage">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <span class="badge badge-gold">✨ استودیوی جشن تولد شرکت تولیدی رزین پارس پامچال ✨</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-gold" onclick="setBdayTheme('gold')">👑 طلایی مجلل</button>
+          <button class="btn btn-sm btn-purple" onclick="setBdayTheme('galaxy')">🌌 کهکشانی</button>
+          <button class="btn btn-sm btn-primary" onclick="setBdayTheme('marine')">🌊 دریایی پامچال</button>
+        </div>
+      </div>
+
+      <h2 id="bdayPersonName" style="font-size:28px;font-weight:900;color:#fef08a;margin-bottom:6px;">تولدت مبارک!</h2>
+      <p style="font-size:13px;color:#cbd5e1;margin-bottom:8px;">روی بادکنک‌ها بزنید تا بترکند، روی تک‌تک شمع‌ها کلیک کنید یا همه را یکجا فوت کنید!</p>
+
+      <!-- Upgraded 3D Multi-Tier Cake -->
+      <div class="cake-3d">
+        <div class="candles" id="bdayCandles">
+          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div><div class="smoke"></div></div>
+        </div>
+        <div class="tier-top"></div>
+        <div class="tier-mid">
+          <span class="cake-pearl"></span><span class="cake-pearl"></span><span class="cake-pearl"></span><span class="cake-pearl"></span><span class="cake-pearl"></span>
+        </div>
+        <div class="tier-bot">
+          <span class="cake-pearl"></span><span class="cake-pearl"></span><span class="cake-pearl"></span><span class="cake-pearl"></span><span class="cake-pearl"></span><span class="cake-pearl"></span>
+        </div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <div class="bday-controls">
+        <button class="btn btn-warning btn-sm" onclick="blowAllCandles()">💨 فوت کردن همه شمع‌ها</button>
+        <button class="btn btn-outline btn-sm" onclick="relightCandles()">🔥 روشن کردن مجدد</button>
+        <button class="btn btn-success btn-sm" id="bdayMusicBtn" onclick="toggleBirthdayMusic()">🎵 پخش آهنگ تولدت مبارک</button>
+        <button class="btn btn-primary btn-sm" onclick="printBirthdayCard()" data-cursor="print">🖨️ چاپ / دانلود کارت تبریک</button>
+      </div>
+
+      <!-- Selectable & Editable Heartfelt Persian Greeting Templates -->
+      <div style="text-align:right;margin-top:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+          <span style="font-size:12.5px;font-weight:700;color:#fde047;">💌 انتخاب یا ویرایش متن تبریک تولد:</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="applyBdayTemplate(0)">متن رسمی مدیریتی</button>
+            <button class="btn btn-outline btn-sm" onclick="applyBdayTemplate(1)">متن صمیمی و شاعرانه</button>
+            <button class="btn btn-outline btn-sm" onclick="applyBdayTemplate(2)">متن الهام‌بخش پامچال</button>
+          </div>
+        </div>
+        <textarea id="bdayGreetingText" class="bday-msg-box"></textarea>
+      </div>
+
+      <div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
+        <button class="gift-btn" onclick="openGiftBox()" title="باز کردن جعبه هدیه">🎁</button>
+        <div id="giftMessage" style="font-size:13.5px;font-weight:700;color:#fde047;max-width:460px;text-align:right;"></div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <button class="btn btn-danger btn-sm" onclick="closeBirthdayModal()">✕ بستن استودیوی جشن</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="printArea"></div>
+
+  <script>
+    /* ============================================================
+       TARAZ 360 — PARS PAMCHAL RESIN MANUFACTURING CO. (V4 PRO)
+       ============================================================ */
+    const STORAGE_KEY = 'taraz360_pars_pamchal_v4';
+    const LOGO_STORAGE_KEY = 'taraz360_custom_logo_v4';
+
+    /* Custom Formal Inline SVG Logo for Pars Pamchal Resin Co. */
+    const DEFAULT_LOGO_SVG = `
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="لوگوی شرکت تولیدی رزین پارس پامچال">
+        <defs>
+          <linearGradient id="ppGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="50%" stop-color="#eab308"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+          <linearGradient id="ppBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#1d4ed8"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="46" fill="#08172e" stroke="url(#ppGold)" stroke-width="3"/>
+        <path d="M50 14 C50 14 74 42 74 58 C74 71.5 63.3 82 50 82 C36.7 82 26 71.5 26 58 C26 42 50 14 50 14 Z" fill="url(#ppBlue)" opacity="0.92"/>
+        <path d="M29 61 Q40 52 50 61 T71 61 C69 73 60 80 50 80 C40 80 31 73 29 61 Z" fill="url(#ppGold)"/>
+        <circle cx="50" cy="44" r="6.5" fill="#fef08a"/>
+        <path d="M50 32 L53 38 L59 38 L54 42 L56 48 L50 44 L44 48 L46 42 L41 38 L47 38 Z" fill="#08172e" opacity="0.55"/>
+      </svg>`;
+
+    function renderBrandLogos() {
+      const custom = localStorage.getItem(LOGO_STORAGE_KEY);
+      document.querySelectorAll('.js-brand-logo').forEach(el => {
+        el.innerHTML = custom ? `<img src="${custom}" alt="لوگوی شرکت رزین پارس پامچال" />` : DEFAULT_LOGO_SVG;
+      });
+    }
+    function getLogoHtmlForPrint() {
+      const custom = localStorage.getItem(LOGO_STORAGE_KEY);
+      return custom
+        ? `<img src="${custom}" style="width:62px;height:62px;object-fit:contain;" />`
+        : `<div style="width:62px;height:62px;">${DEFAULT_LOGO_SVG}</div>`;
+    }
+    function uploadCustomLogo(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem(LOGO_STORAGE_KEY, reader.result);
+          renderBrandLogos();
+          logAudit('بارگذاری لوگوی رسمی جدید شرکت پارس پامچال');
+          toast('لوگوی رسمی شرکت با موفقیت ذخیره و جایگزین شد.');
+        } catch (err) { toast('حجم تصویر برای ذخیره در مرورگر زیاد است.'); }
+      };
+      reader.readAsDataURL(file);
+    }
+    function resetCustomLogo() {
+      localStorage.removeItem(LOGO_STORAGE_KEY);
+      renderBrandLogos();
+      toast('لوگوی پیش‌فرض پارس پامچال بازیابی شد.');
+    }
+
+    /* ============================================================
+       VIDEO-LIKE DYNAMIC LOGIN CANVAS (SAPPHIRE RESIN WAVES + BOKEH)
+       ============================================================ */
+    let loginAnimId = null;
+    function startLoginVideoBackground() {
+      const canvas = document.getElementById('loginVideoCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      let mouseX = 0.5, mouseY = 0.5, t = 0;
+
+      const particles = Array.from({ length: 42 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: 1.8 + Math.random() * 4.5,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: -0.25 - Math.random() * 0.45,
+        gold: Math.random() > 0.72,
+        a: 0.25 + Math.random() * 0.55
+      }));
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX / Math.max(1, w);
+        mouseY = e.clientY / Math.max(1, h);
+      });
+
+      function draw() {
+        t += 0.012;
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#040b18');
+        grad.addColorStop(0.5, '#0a1d3d');
+        grad.addColorStop(1, '#051024');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Flowing liquid resin / marine paint waves with parallax
+        const waves = [
+          { amp: 48, freq: 0.0028, speed: 1.0, yOff: 0.32, color: 'rgba(14, 165, 233, 0.14)' },
+          { amp: 64, freq: 0.0021, speed: 0.75, yOff: 0.52, color: 'rgba(37, 99, 235, 0.16)' },
+          { amp: 42, freq: 0.0034, speed: 1.35, yOff: 0.70, color: 'rgba(234, 179, 8, 0.09)' }
+        ];
+        waves.forEach((wv, idx) => {
+          ctx.beginPath();
+          const px = (mouseX - 0.5) * (30 + idx * 14);
+          const py = (mouseY - 0.5) * (24 + idx * 10);
+          ctx.moveTo(0, h);
+          for (let x = 0; x <= w; x += 18) {
+            const y = h * wv.yOff + py + Math.sin(x * wv.freq + t * wv.speed + px * 0.02) * wv.amp
+              + Math.cos(x * wv.freq * 0.6 - t * 0.6) * (wv.amp * 0.45);
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          ctx.fillStyle = wv.color;
+          ctx.fill();
+        });
+
+        // Luminous bokeh particles
+        particles.forEach(p => {
+          p.x += p.vx + (mouseX - 0.5) * 0.3;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold ? `rgba(250, 204, 21, ${p.a})` : `rgba(56, 189, 248, ${p.a})`;
+          ctx.fill();
+        });
+
+        loginAnimId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    /* ============================================================
+       STRICT ENGLISH-ONLY LOGIN INPUT GUARD (NO PERSIAN ALLOWED)
+       ============================================================ */
+    const PERSIAN_REGEX = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\u06F0-\u06F9\u0660-\u0669]/g;
+    function triggerPersianBlockWarning(inputEl) {
+      const warn = document.getElementById('loginLangWarning');
+      warn.classList.add('show');
+      inputEl.classList.remove('shake-input');
+      void inputEl.offsetWidth;
+      inputEl.classList.add('shake-input');
+    }
+    ['loginUser', 'loginPass'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('keydown', (e) => {
+        if (e.key && e.key.length === 1 && PERSIAN_REGEX.test(e.key)) {
+          e.preventDefault();
+          PERSIAN_REGEX.lastIndex = 0;
+          triggerPersianBlockWarning(el);
+        }
+      });
+      el.addEventListener('input', () => {
+        if (PERSIAN_REGEX.test(el.value)) {
+          PERSIAN_REGEX.lastIndex = 0;
+          el.value = el.value.replace(PERSIAN_REGEX, '');
+          triggerPersianBlockWarning(el);
+        } else {
+          el.value = el.value.replace(/[^A-Za-z0-9_@.-]/g, '');
+        }
+      });
+      el.addEventListener('paste', (e) => {
+        const pasted = (e.clipboardData || window.clipboardData).getData('text');
+        if (PERSIAN_REGEX.test(pasted)) {
+          e.preventDefault();
+          PERSIAN_REGEX.lastIndex = 0;
+          triggerPersianBlockWarning(el);
+        }
+      });
+    });
+
+    /* ============================================================
+       ACCOUNTING, SALES, HR & AI DATA STATE
+       ============================================================ */
+    const CONTAINERS = {
+      C: { name: 'حلب', vol: 20 },
+      TCP10: { name: 'دبه ۱۰ لیتری', vol: 10 },
+      G: { name: 'گالن', vol: 4 },
+      TCP4: { name: 'دبه ۴ لیتری', vol: 4 },
+      Q: { name: 'کوارت', vol: 1 }
+    };
+    const STATUS_MAP = {
+      proforma: { label: 'پیش‌فاکتور', cls: 'badge-yellow', step: 1 },
+      production: { label: 'مجوز تولید (در حال ساخت)', cls: 'badge-blue', step: 2 },
+      dispatch: { label: 'مجوز خروج (آماده/خارج شده)', cls: 'badge-purple', step: 3 },
+      invoice: { label: 'فاکتور نهایی (تسویه شده)', cls: 'badge-green', step: 4 }
+    };
+    const ACCOUNTS = [
+      { code: '1101', name: 'بانک ملت - جاری شرکت', type: 'asset' },
+      { code: '1102', name: 'صندوق مرکزی کارخانه', type: 'asset' },
+      { code: '1201', name: 'حساب‌های دریافتنی تجاری', type: 'asset' },
+      { code: '1202', name: 'اسناد دریافتنی (چک صیادی)', type: 'asset' },
+      { code: '1301', name: 'موجودی مواد اولیه (رزین و پیگمنت)', type: 'asset' },
+      { code: '1302', name: 'موجودی کالای ساخته شده (رنگ و تینر)', type: 'asset' },
+      { code: '1401', name: 'ماشین‌آلات و تجهیزات خط تولید', type: 'asset' },
+      { code: '2101', name: 'حساب‌های پرداختنی تجاری', type: 'liability' },
+      { code: '2102', name: 'اسناد پرداختنی (چک صیادی)', type: 'liability' },
+      { code: '2201', name: 'مالیات بر ارزش افزوده پرداختنی (۱۰٪)', type: 'liability' },
+      { code: '2202', name: 'حقوق و بیمه پرداختنی', type: 'liability' },
+      { code: '3101', name: 'سرمایه ثبت شده شرکت', type: 'equity' },
+      { code: '3201', name: 'سود و زیان انباشته', type: 'equity' },
+      { code: '4101', name: 'فروش رنگ‌های صنعتی و دریایی', type: 'revenue' },
+      { code: '4102', name: 'فروش تینر و حلال‌ها', type: 'revenue' },
+      { code: '5101', name: 'بهای تمام شده کالای فروش رفته', type: 'expense' },
+      { code: '5201', name: 'هزینه حقوق و دستمزد پرسنل', type: 'expense' },
+      { code: '5202', name: 'هزینه سربار تولید و انرژی کارخانه', type: 'expense' },
+      { code: '5203', name: 'هزینه پورسانت فروش (۱٪)', type: 'expense' }
+    ];
+
+    function getDemoState() {
+      return {
+        currency: 'toman',
+        theme: 'sapphire',
+        bgPaused: false,
+        dateFrom: '1403/08/05',
+        dateTo: '1405/09/07',
+        vouchers: [
+          {
+            id: 1001, date: '1403/08/05', desc: 'سند افتتاحیه و سرمایه‌گذاری اولیه شرکت تولیدی رزین پارس پامچال',
+            lines: [
+              { acc: '1101', desc: 'موجودی افتتاحیه بانک ملت', dr: 2400000000, cr: 0 },
+              { acc: '1301', desc: 'موجودی اولیه رزین اپوکسی و هاردنر', dr: 1100000000, cr: 0 },
+              { acc: '1401', desc: 'میکسرهای صنعتی و خط بسته‌بندی', dr: 1500000000, cr: 0 },
+              { acc: '3101', desc: 'سرمایه ثبت شده', dr: 0, cr: 5000000000 }
+            ]
+          },
+          {
+            id: 1002, date: '1404/02/18', desc: 'فروش رنگ اپوکسی دریایی به شرکت کشتی‌سازی خلیج فارس (فاکتور #PF-1041)',
+            lines: [
+              { acc: '1201', desc: 'بدهکار شرکت کشتی‌سازی خلیج فارس', dr: 1247400000, cr: 0 },
+              { acc: '4101', desc: 'فروش رویه اپوکسی پلی اورتان رال 1021', dr: 0, cr: 1134000000 },
+              { acc: '2201', desc: '۱۰٪ مالیات بر ارزش افزوده فروش', dr: 0, cr: 113400000 }
+            ]
+          },
+          {
+            id: 1003, date: '1404/02/18', desc: 'ثبت بهای تمام شده و پورسانت ۱٪ فاکتور #PF-1041',
+            lines: [
+              { acc: '5101', desc: 'بهای تمام شده رنگ اپوکسی فروخته شده', dr: 740000000, cr: 0 },
+              { acc: '1302', desc: 'خروج از انبار محصول', dr: 0, cr: 740000000 },
+              { acc: '5203', desc: 'پورسانت ۱٪ فروش بدون ارزش افزوده', dr: 11340000, cr: 0 },
+              { acc: '2202', desc: 'پورسانت پرداختنی واحد فروش', dr: 0, cr: 11340000 }
+            ]
+          },
+          {
+            id: 1004, date: '1404/09/12', desc: 'خرید رزین پلی‌اورتان و پیگمنت از پتروشیمی',
+            lines: [
+              { acc: '1301', desc: 'ورود مواد اولیه به انبار', dr: 680000000, cr: 0 },
+              { acc: '2101', desc: 'بستانکار تامین‌کننده مواد اولیه', dr: 0, cr: 680000000 }
+            ]
+          },
+          {
+            id: 1005, date: '1405/05/20', desc: 'فروش تینر فوری T-603/PCT به صنایع فلزی سپهر (فاکتور #PF-1042)',
+            lines: [
+              { acc: '1101', desc: 'واریز به بانک ملت', dr: 528000000, cr: 0 },
+              { acc: '4102', desc: 'فروش تینر T-603/PCT', dr: 0, cr: 480000000 },
+              { acc: '2201', desc: '۱۰٪ مالیات بر ارزش افزوده', dr: 0, cr: 48000000 }
+            ]
+          },
+          {
+            id: 1006, date: '1405/08/28', desc: 'پرداخت حقوق پرسنل و هزینه سربار انرژی کارخانه',
+            lines: [
+              { acc: '5201', desc: 'حقوق و دستمزد آبان ۱۴۰۵', dr: 215000000, cr: 0 },
+              { acc: '5202', desc: 'برق، گاز و سربار خط تولید', dr: 95000000, cr: 0 },
+              { acc: '1101', desc: 'برداشت از بانک ملت', dr: 0, cr: 310000000 }
+            ]
+          },
+          {
+            id: 1007, date: '1405/09/07', desc: 'وصول بخشی از مطالبات شرکت کشتی‌سازی خلیج فارس',
+            lines: [
+              { acc: '1101', desc: 'واریز به بانک ملت', dr: 800000000, cr: 0 },
+              { acc: '1201', desc: 'کاهش حساب دریافتنی مشتری', dr: 0, cr: 800000000 }
+            ]
+          }
+        ],
+        proformas: [
+          {
+            id: 'PF-1041', date: '1404/02/18', customer: 'شرکت کشتی‌سازی خلیج فارس', seller: 'واحد فروش (sales)',
+            status: 'invoice', waybill: 'BL-99412', prodNote: 'رنگ دریایی ضدخوردگی — بسته‌بندی پالت‌شده',
+            items: [{ type: 'paint2', code: '365-1021/1.35/C', desc: 'رویه اپوکسی پلی اورتان رال 1021 (A&B)', density: 1.35, container: 'C', qty: 100, unitWeight: 27, totalUnits: 2700, unitLabel: 'کیلو', unitPrice: 420000, total: 1134000000 }]
+          },
+          {
+            id: 'PF-1042', date: '1405/05/20', customer: 'صنایع فلزی سپهر', seller: 'واحد فروش (sales)',
+            status: 'invoice', waybill: 'BL-99804', prodNote: 'ارسال با باربری وطن',
+            items: [{ type: 'thinner', code: 'T-603/1/TCP10', desc: 'تینر اپوکسی T-603/PCT', density: 1, container: 'TCP10', qty: 240, unitWeight: 10, totalUnits: 2400, unitLabel: 'لیتر', unitPrice: 200000, total: 480000000 }]
+          },
+          {
+            id: 'PF-1043', date: '1405/08/25', customer: 'شرکت سازه‌های فولادی پارس', seller: 'واحد فروش (sales)',
+            status: 'production', waybill: '', prodNote: 'در خط تولید از تاریخ ۱۴۰۵/۰۸/۲۶ — رنگ دوجزئی A&B',
+            items: [{ type: 'paint2', code: '365-1021 A&B/1.31/C', desc: 'رویه اپوکسی پلی اورتان رال 1021 دوجزئی A&B', density: 1.31, container: 'C', qty: 40, unitWeight: 26.2, totalUnits: 1048, unitLabel: 'کیلو', unitPrice: 430000, total: 450640000 }]
+          },
+          {
+            id: 'PF-1044', date: '1405/09/02', customer: 'آقای مهندس رضایی (پروژه اسکله بندر)', seller: 'واحد فروش (sales)',
+            status: 'dispatch', waybill: 'بارنامه 774510', prodNote: 'تولید تکمیل شده و آماده خروج از درب کارخانه',
+            items: [
+              { type: 'paint1', code: '210-7035/1.25/G', desc: 'آستر آلکیدی تک‌جزئی رال 7035', density: 1.25, container: 'G', qty: 60, unitWeight: 5, totalUnits: 300, unitLabel: 'کیلو', unitPrice: 310000, total: 93000000 },
+              { type: 'thinner', code: 'T-603/1/TCP4', desc: 'تینر فوری T-603/PCT', density: 1, container: 'TCP4', qty: 25, unitWeight: 4, totalUnits: 100, unitLabel: 'لیتر', unitPrice: 205000, total: 20500000 }
+            ]
+          },
+          {
+            id: 'PF-1045', date: '1405/09/06', customer: 'پتروشیمی مهرآباد', seller: 'واحد فروش (sales)',
+            status: 'proforma', waybill: '', prodNote: 'در انتظار تایید نهایی مشتری و واحد مالی',
+            items: [{ type: 'paint2', code: '365-5015/1.35/C', desc: 'رویه پلی اورتان آبی دریایی رال 5015', density: 1.35, container: 'C', qty: 50, unitWeight: 27, totalUnits: 1350, unitLabel: 'کیلو', unitPrice: 425000, total: 573750000 }]
+          }
+        ],
+        inventory: [
+          { code: 'RM-101', name: 'رزین اپوکسی پایه (کیلو)', qty: 4200, unitCost: 185000 },
+          { code: 'RM-102', name: 'هاردنر پلی‌آمید (کیلو)', qty: 1800, unitCost: 210000 },
+          { code: 'FG-365', name: 'رویه اپوکسی رال 1021 (کیلو)', qty: 2450, unitCost: 295000 },
+          { code: 'FG-603', name: 'تینر T-603/PCT (لیتر)', qty: 3100, unitCost: 135000 }
+        ],
+        checks: [
+          { id: 'CHK-1', kind: 'دریافتنی', sayad: '4829103847120001', party: 'شرکت کشتی‌سازی خلیج فارس', due: '1405/09/12', amount: 447400000, status: 'نزدیک سررسید' },
+          { id: 'CHK-2', kind: 'پرداختنی', sayad: '4829103847120088', party: 'تامین‌کننده رزین پتروشیمی', due: '1405/09/09', amount: 380000000, status: 'سررسید فوری' },
+          { id: 'CHK-3', kind: 'پرداختنی', sayad: '4829103847120092', party: 'سازنده ظروف حلب و دبه', due: '1405/09/22', amount: 145000000, status: 'در جریان' },
+          { id: 'CHK-4', kind: 'دریافتنی', sayad: '4829103847120045', party: 'صنایع فلزی سپهر', due: '1405/09/01', amount: 190000000, status: 'سررسید گذشته' }
+        ],
+        employees: [
+          { id: 'E1', name: 'مبینا مینایی', role: 'مدیر مالی و حسابداری', bimehNo: '0012948511', bday: '09/07', contractEnd: '1405/12/29', bank: 'ملت', iban: 'IR120120000000001122334455', base: 28000000, days: 30, leave: 1, overtime: 12 },
+          { id: 'E2', name: 'مهندس آرش کریمی', role: 'سرپرست خط تولید رنگ', bimehNo: '0012948522', bday: '09/14', contractEnd: '1405/09/25', bank: 'ملی', iban: 'IR450170000000002233445566', base: 24000000, days: 30, leave: 0, overtime: 20 },
+          { id: 'E3', name: 'سارا محمدی', role: 'کارشناس فروش صنعتی', bimehNo: '0012948533', bday: '11/03', contractEnd: '1405/10/15', bank: 'سامان', iban: 'IR880560000000003344556677', base: 20000000, days: 29, leave: 2, overtime: 8 },
+          { id: 'E4', name: 'رضا حسینی', role: 'اپراتور انبار و بسته‌بندی', bimehNo: '0012948544', bday: '09/07', contractEnd: '1406/03/31', bank: 'صادرات', iban: 'IR330190000000004455667788', base: 16500000, days: 30, leave: 0, overtime: 15 }
+        ],
+        payablesQueue: [
+          { id: 'PQ-1', title: 'چک صیادی تامین‌کننده رزین پتروشیمی', amount: 380000000, legal: 98, ops: 95, discount: 0, dueDays: 2, acc: '2102' },
+          { id: 'PQ-2', title: 'حق بیمه تامین اجتماعی و مالیات حقوق پرسنل', amount: 92000000, legal: 96, ops: 70, discount: 0, dueDays: 4, acc: '2202' },
+          { id: 'PQ-3', title: 'فاکتور خرید هاردنر (۴٪ تخفیف تسویه تا ۳ روز)', amount: 240000000, legal: 55, ops: 88, discount: 4, dueDays: 3, acc: '2101' },
+          { id: 'PQ-4', title: 'فاکتور ظروف حلب ۲۰ لیتری و دبه ۱۰ لیتری', amount: 145000000, legal: 60, ops: 82, discount: 0, dueDays: 14, acc: '2101' },
+          { id: 'PQ-5', title: 'هزینه تبلیغات و چاپ کاتالوگ رال رنگ', amount: 65000000, legal: 20, ops: 25, discount: 0, dueDays: 25, acc: '2101' }
+        ],
+        auditLog: [{ time: '1405/09/07 10:15', user: 'admin', action: 'راه‌اندازی نسخه سازمانی تراز ۳۶۰ شرکت رزین پارس پامچال' }]
+      };
+    }
+
+    let state = loadState();
+    let currentUser = null;
+    let draftItems = [];
+    let trendChartInst = null, costChartInst = null, whatIfChartInst = null;
+
+    function loadState() {
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
+      return getDemoState();
+    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function logAudit(action) {
+      const now = new Date();
+      const t = `${state.dateTo} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      state.auditLog.unshift({ time: t, user: currentUser ? currentUser.username : 'system', action });
+      if (state.auditLog.length > 100) state.auditLog.pop();
+      saveState();
+      renderAudit();
+    }
+    function fmtMoney(val) {
+      const n = Number(val || 0) * (state.currency === 'rial' ? 10 : 1);
+      return Math.round(n).toLocaleString('en-US');
+    }
+    function curLabel() { return state.currency === 'rial' ? 'ریال' : 'تومان'; }
+    function toast(msg) {
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.getElementById('toastContainer').appendChild(el);
+      setTimeout(() => el.remove(), 3600);
+    }
+
+    /* Authentication (Strict English-Only) */
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim().toLowerCase();
+      const p = document.getElementById('loginPass').value.trim();
+      let role = null, label = '';
+      if (u === 'admin' && p === '1234') { role = 'admin'; label = 'ادمین (دسترسی کامل)'; }
+      else if (u === 'mobina' && p === '1234') { role = 'finance'; label = 'مبینا (واحد مالی)'; }
+      else if (u === 'sales' && p === '1234') { role = 'sales'; label = 'واحد فروش'; }
+
+      if (!role) {
+        document.getElementById('loginError').textContent = 'نام کاربری یا رمز عبور نادرست است.';
+        return;
+      }
+      currentUser = { username: u, role, label };
+      document.getElementById('loginError').textContent = '';
+      document.getElementById('loginLangWarning').classList.remove('show');
+      if (loginAnimId) cancelAnimationFrame(loginAnimId);
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('appShell').style.display = 'block';
+      document.getElementById('floatingAiBtn').style.display = 'flex';
+      document.getElementById('currentUserBadge').textContent = label;
+      logAudit(`ورود به سامانه با نقش ${label}`);
+      initAppUI();
+    });
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('appShell').style.display = 'none';
+      document.getElementById('floatingAiBtn').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('loginUser').value = '';
+      document.getElementById('loginPass').value = '';
+      startLoginVideoBackground();
+    }
+
+    /* Theme, Navigation & Smart Cursor */
+    function applyTheme(t) {
+      state.theme = t || 'sapphire';
+      document.body.classList.remove('theme-sapphire', 'theme-steel', 'theme-carbon');
+      document.body.classList.add('theme-' + state.theme);
+      const sel = document.getElementById('themeSelect');
+      if (sel) sel.value = state.theme;
+      saveState();
+      if (currentUser) renderDashboard();
+    }
+    function navigateTo(secId) {
+      document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('sec-' + secId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-item, .mobile-bottom-nav button').forEach(b => b.classList.toggle('active', b.dataset.sec === secId));
+      const activeNav = document.querySelector(`.nav-item[data-sec="${secId}"]`);
+      if (activeNav) document.getElementById('pageTitle').textContent = activeNav.textContent.trim();
+      document.getElementById('sidebar').classList.remove('open');
+      if (secId === 'dashboard') renderDashboard();
+      if (secId === 'whatif') runWhatIf();
+    }
+    document.querySelectorAll('.nav-item, .mobile-bottom-nav button').forEach(btn => btn.addEventListener('click', () => navigateTo(btn.dataset.sec)));
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+    function toggleBgAnim() {
+      state.bgPaused = !state.bgPaused;
+      document.body.classList.toggle('bg-paused', state.bgPaused);
+      document.getElementById('bgAnimBtn').textContent = state.bgPaused ? '🌊 پویایی: متوقف' : '🌊 پویایی: فعال';
+      saveState();
+    }
+    function toggleCurrency() {
+      state.currency = state.currency === 'toman' ? 'rial' : 'toman';
+      document.getElementById('currencyBtn').textContent = 'واحد: ' + curLabel();
+      saveState();
+      refreshAll();
+    }
+
+    const cursorLabels = { money: '💰 مبلغ مالی', chart: '📊 نمودار تحلیلی', print: '🖨️ چاپ رسمی', alarm: '🔔 هشدار سررسید', birthday: '🎂 جشن تولد', ai: '🤖 هوش مصنوعی' };
+    document.addEventListener('mousemove', (e) => {
+      const badge = document.getElementById('smartCursorBadge');
+      const el = e.target.closest('[data-cursor]');
+      const type = el ? el.getAttribute('data-cursor') : null;
+      if (type && cursorLabels[type]) {
+        badge.textContent = cursorLabels[type];
+        badge.style.left = e.clientX + 'px';
+        badge.style.top = e.clientY + 'px';
+        badge.classList.add('visible');
+      } else { badge.classList.remove('visible'); }
+    });
+
+    /* Exact Daily Jalali Date Range */
+    function initDateSelectors() {
+      const fill = (id, arr) => { document.getElementById(id).innerHTML = arr.map(v => `<option value="${String(v).padStart(2,'0')}">${v}</option>`).join(''); };
+      fill('fromY', [1403,1404,1405,1406]); fill('toY', [1403,1404,1405,1406]);
+      fill('fromM', Array.from({length:12},(_,i)=>i+1)); fill('toM', Array.from({length:12},(_,i)=>i+1));
+      fill('fromD', Array.from({length:31},(_,i)=>i+1)); fill('toD', Array.from({length:31},(_,i)=>i+1));
+      setDateInputs(state.dateFrom, state.dateTo);
+    }
+    function setDateInputs(from, to) {
+      const [fy,fm,fd] = from.split('/'), [ty,tm,td] = to.split('/');
+      document.getElementById('fromY').value = fy; document.getElementById('fromM').value = fm; document.getElementById('fromD').value = fd;
+      document.getElementById('toY').value = ty; document.getElementById('toM').value = tm; document.getElementById('toD').value = td;
+    }
+    function applyDateFilter() {
+      state.dateFrom = `${document.getElementById('fromY').value}/${document.getElementById('fromM').value}/${document.getElementById('fromD').value}`;
+      state.dateTo = `${document.getElementById('toY').value}/${document.getElementById('toM').value}/${document.getElementById('toD').value}`;
+      saveState(); refreshAll();
+      toast(`بازه گزارش به ${state.dateFrom} تا ${state.dateTo} به‌روزرسانی شد.`);
+    }
+    function setPresetRange(from, to) {
+      state.dateFrom = from; state.dateTo = to; setDateInputs(from, to); saveState(); refreshAll();
+      toast(`بازه ${from} الی ${to} اعمال شد.`);
+    }
+    function getFilteredVouchers() { return state.vouchers.filter(v => v.date >= state.dateFrom && v.date <= state.dateTo); }
+
+    function computeAccountBalances(vouchers) {
+      const map = {};
+      ACCOUNTS.forEach(a => map[a.code] = { ...a, dr: 0, cr: 0, bal: 0 });
+      vouchers.forEach(v => v.lines.forEach(l => {
+        if (!map[l.acc]) map[l.acc] = { code: l.acc, name: l.acc, type: 'asset', dr: 0, cr: 0, bal: 0 };
+        map[l.acc].dr += Number(l.dr || 0); map[l.acc].cr += Number(l.cr || 0);
+      }));
+      Object.values(map).forEach(a => { a.bal = (a.type === 'asset' || a.type === 'expense') ? (a.dr - a.cr) : (a.cr - a.dr); });
+      return map;
+    }
+
+    /* 1. DASHBOARD */
+    function renderDashboard() {
+      const bal = computeAccountBalances(getFilteredVouchers());
+      const revenue = (bal['4101']?.bal || 0) + (bal['4102']?.bal || 0);
+      const expense = (bal['5101']?.bal || 0) + (bal['5201']?.bal || 0) + (bal['5202']?.bal || 0) + (bal['5203']?.bal || 0);
+      const netProfit = revenue - expense;
+      const cash = (bal['1101']?.bal || 0) + (bal['1102']?.bal || 0);
+      const ar = (bal['1201']?.bal || 0) + (bal['1202']?.bal || 0);
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi-card" data-cursor="money"><div class="kpi-label">درآمد کل فروش (${curLabel()})</div><div class="kpi-value num" style="color:var(--primary)">${fmtMoney(revenue)}</div><div class="kpi-sub">بازه ${state.dateFrom} تا ${state.dateTo}</div></div>
+        <div class="kpi-card" data-cursor="money"><div class="kpi-label">سود خالص عملیاتی (${curLabel()})</div><div class="kpi-value num" style="color:var(--success)">${fmtMoney(netProfit)}</div><div class="kpi-sub">حاشیه سود: ${revenue ? ((netProfit/revenue)*100).toFixed(1) : 0}%</div></div>
+        <div class="kpi-card" data-cursor="money"><div class="kpi-label">موجودی نقد و بانک (${curLabel()})</div><div class="kpi-value num" style="color:var(--accent)">${fmtMoney(cash)}</div><div class="kpi-sub">بانک ملت + صندوق کارخانه</div></div>
+        <div class="kpi-card" data-cursor="money"><div class="kpi-label">مطالبات و چک‌های دریافتنی (${curLabel()})</div><div class="kpi-value num" style="color:var(--gold)">${fmtMoney(ar)}</div><div class="kpi-sub">نیازمند پیگیری وصول</div></div>
+      `;
+
+      const urgentChecks = state.checks.filter(c => c.status.includes('فوری') || c.status.includes('گذشته')).length;
+      const bdayCount = state.employees.filter(e => e.bday === '09/07').length;
+      document.getElementById('alarmCount').textContent = urgentChecks + bdayCount;
+      document.getElementById('smartAlertsBanner').innerHTML = `
+        <div class="alert-pill badge-red" onclick="openAlarmModal()" data-cursor="alarm">🔔 ${urgentChecks} چک صیادی سررسید فوری/گذشته</div>
+        <div class="alert-pill badge-gold" onclick="openBirthdayModal('مبینا مینایی')" data-cursor="birthday">🎂 امروز تولد ${bdayCount} همکار است — ورود به استودیوی جشن</div>
+        <div class="alert-pill badge-blue" onclick="navigateTo('sales')">🏭 ${state.proformas.filter(p=>p.status==='production').length} سفارش در خط تولید کارخانه</div>
+      `;
+
+      const currAssets = cash + ar + (bal['1301']?.bal || 0) + (bal['1302']?.bal || 0);
+      const currLiab = Math.max(1, (bal['2101']?.bal || 0) + (bal['2102']?.bal || 0) + (bal['2201']?.bal || 0) + (bal['2202']?.bal || 0));
+      const currRatio = (currAssets / currLiab).toFixed(2);
+      const quickRatio = ((cash + ar) / currLiab).toFixed(2);
+      const margin = revenue ? ((netProfit / revenue) * 100).toFixed(1) : 0;
+      const dso = revenue ? Math.round((ar / revenue) * 365) : 0;
+
+      const ratioCard = (title, val, ok, advice) => `
+        <div class="card" style="margin:0;background:var(--surface-soft);">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;font-weight:700;">${title}</span><span class="badge ${ok ? 'badge-green' : 'badge-yellow'}">${ok ? 'سالم' : 'نیازمند توجه'}</span></div>
+          <div class="num" style="font-size:21px;font-weight:900;margin:8px 0;">${val}</div>
+          <div style="font-size:11.5px;color:var(--text-muted);">${advice}</div>
+        </div>`;
+      document.getElementById('ratiosGrid').innerHTML =
+        ratioCard('نسبت جاری', currRatio, currRatio >= 1.5, 'توانایی پوشش بدهی‌های کوتاه‌مدت کارخانه') +
+        ratioCard('نسبت آنی', quickRatio, quickRatio >= 1.0, 'نقدینگی سریع بدون اتکا به فروش انبار') +
+        ratioCard('حاشیه سود خالص', margin + '%', margin >= 18, 'سودآوری خالص رنگ‌های صنعتی و دریایی') +
+        ratioCard('دوره وصول مطالبات', dso + ' روز', dso <= 60, 'میانگین زمان تبدیل فاکتور به وجه نقد');
+
+      const txtColor = state.theme === 'steel' ? '#1e293b' : '#e2e8f0';
+      if (trendChartInst) trendChartInst.destroy();
+      trendChartInst = new Chart(document.getElementById('trendChart'), {
+        type: 'bar',
+        data: {
+          labels: ['درآمد فروش', 'بهای تمام شده و هزینه‌ها', 'سود خالص'],
+          datasets: [{ label: curLabel(), data: [revenue, expense, netProfit].map(v => v * (state.currency==='rial'?10:1)), backgroundColor: ['#38bdf8', '#eab308', '#34d399'], borderRadius: 10 }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: txtColor } }, y: { ticks: { color: txtColor } } } }
+      });
+
+      if (costChartInst) costChartInst.destroy();
+      costChartInst = new Chart(document.getElementById('costChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['بهای تمام شده رنگ', 'حقوق و دستمزد', 'سربار تولید', 'پورسانت فروش ۱٪'],
+          datasets: [{ data: [bal['5101']?.bal||0, bal['5201']?.bal||0, bal['5202']?.bal||0, bal['5203']?.bal||0], backgroundColor: ['#0284c7', '#a78bfa', '#eab308', '#34d399'] }]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: txtColor } } } }
+      });
+    }
+
+    /* 2. SALES, PROFORMA, WORKFLOW & 1% COMMISSION */
+    function switchSalesTab(tab, btn) {
+      ['proformas','newProforma','tracking','commission'].forEach(t => document.getElementById('sales-' + t).style.display = (t === tab) ? 'block' : 'none');
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (tab === 'tracking') renderCargoTracking();
+      if (tab === 'commission') renderCommission();
+    }
+    function onProdTypeChange() {
+      const type = document.getElementById('pfProdType').value;
+      const dEl = document.getElementById('pfDensity'), cEl = document.getElementById('pfContainer'), pLbl = document.getElementById('pfPriceLabel');
+      if (type === 'thinner') {
+        dEl.value = '1'; cEl.value = 'TCP10'; pLbl.textContent = `فی لیتر (${curLabel()})`;
+        document.getElementById('pfBaseCode').value = 'T-603'; document.getElementById('pfRal').value = 'PCT'; document.getElementById('pfDesc').value = 'تینر اپوکسی T-603/PCT';
+      } else {
+        dEl.value = '1.35'; cEl.value = 'C'; pLbl.textContent = `فی کیلو (${curLabel()})`;
+        document.getElementById('pfBaseCode').value = '365'; document.getElementById('pfRal').value = '1021';
+        document.getElementById('pfDesc').value = type === 'paint2' ? 'رویه اپوکسی پلی اورتان رال 1021 (A&B)' : 'آستر آلکیدی تک‌جزئی رال 1021';
+      }
+      updateLiveItemCalc();
+    }
+    function updateLiveItemCalc() {
+      const type = document.getElementById('pfProdType').value;
+      const base = document.getElementById('pfBaseCode').value.trim(), ral = document.getElementById('pfRal').value.trim();
+      const density = parseFloat(document.getElementById('pfDensity').value) || 1;
+      const cCode = document.getElementById('pfContainer').value, vol = CONTAINERS[cCode].vol;
+      const qty = parseInt(document.getElementById('pfQty').value) || 1, unitPrice = parseFloat(document.getElementById('pfUnitPrice').value) || 0;
+      const isThinner = type === 'thinner';
+      const unitWeight = isThinner ? vol : +(vol * density).toFixed(2);
+      const totalUnits = +(unitWeight * qty).toFixed(2);
+      const compTag = type === 'paint2' ? ' A&B' : '';
+      const fullCode = `${base}-${ral}${compTag}/${density}/${cCode}`;
+      document.getElementById('liveCalcPreview').textContent =
+        `کد: ${fullCode} | هر ظرف: ${unitWeight} ${isThinner?'لیتر':'کیلو'} | کل: ${totalUnits} ${isThinner?'لیتر':'کیلو'} | مبلغ: ${fmtMoney(Math.round(totalUnits*unitPrice))} ${curLabel()}`;
+    }
+    function addDraftProformaItem() {
+      const type = document.getElementById('pfProdType').value;
+      const base = document.getElementById('pfBaseCode').value.trim(), ral = document.getElementById('pfRal').value.trim();
+      const desc = document.getElementById('pfDesc').value.trim(), density = parseFloat(document.getElementById('pfDensity').value) || 1;
+      const cCode = document.getElementById('pfContainer').value, vol = CONTAINERS[cCode].vol;
+      const qty = parseInt(document.getElementById('pfQty').value) || 1, unitPrice = parseFloat(document.getElementById('pfUnitPrice').value) || 0;
+      const isThinner = type === 'thinner';
+      const unitWeight = isThinner ? vol : +(vol * density).toFixed(2);
+      const totalUnits = +(unitWeight * qty).toFixed(2);
+      const code = `${base}-${ral}${type==='paint2'?' A&B':''}/${density}/${cCode}`;
+      draftItems.push({ type, code, desc, density, container: cCode, qty, unitWeight, totalUnits, unitLabel: isThinner?'لیتر':'کیلو', unitPrice, total: Math.round(totalUnits * unitPrice) });
+      renderDraftItems();
+    }
+    function renderDraftItems() {
+      document.getElementById('draftItemsBody').innerHTML = draftItems.map((it, i) => `
+        <tr>
+          <td class="num">${it.code}</td><td>${it.desc}</td><td class="num">${it.density}</td>
+          <td>${CONTAINERS[it.container].name} (${it.container})</td><td class="num">${it.qty}</td>
+          <td>${it.totalUnits} ${it.unitLabel} (هر ظرف ${it.unitWeight} ${it.unitLabel})</td>
+          <td class="num">${fmtMoney(it.unitPrice)} (فی ${it.unitLabel})</td>
+          <td class="num">${fmtMoney(it.total)}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="draftItems.splice(${i},1);renderDraftItems()">✕</button></td>
+        </tr>`).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);">هنوز ردیفی اضافه نشده است.</td></tr>';
+      const sub = draftItems.reduce((s, x) => s + x.total, 0), vat = Math.round(sub * 0.10);
+      document.getElementById('draftTotalsBox').innerHTML = `جمع پایه: <span class="num">${fmtMoney(sub)}</span> | ۱۰٪ ارزش افزوده: <span class="num">${fmtMoney(vat)}</span> | جمع کل: <span class="num" style="color:var(--gold)">${fmtMoney(sub + vat)} ${curLabel()}</span>`;
+    }
+    function saveNewProforma() {
+      const customer = document.getElementById('pfCustomer').value.trim(), date = document.getElementById('pfDate').value.trim(), seller = document.getElementById('pfSeller').value.trim();
+      if (!customer || !draftItems.length) { toast('نام مشتری و حداقل یک ردیف کالا الزامی است.'); return; }
+      const id = 'PF-' + (1041 + state.proformas.length);
+      state.proformas.unshift({ id, date, customer, seller, status: 'proforma', waybill: '', prodNote: 'ثبت اولیه پیش‌فاکتور', items: [...draftItems] });
+      draftItems = []; renderDraftItems(); saveState(); renderProformas();
+      logAudit(`صدور پیش‌فاکتور جدید ${id} برای ${customer}`);
+      toast(`پیش‌فاکتور ${id} ثبت شد.`);
+      switchSalesTab('proformas', document.querySelector('#sec-sales .tab-btn'));
+    }
+    function renderProformas() {
+      document.getElementById('proformaListBody').innerHTML = state.proformas.map(pf => {
+        const sub = pf.items.reduce((s, x) => s + x.total, 0), grand = Math.round(sub * 1.10), st = STATUS_MAP[pf.status];
+        return `<tr>
+          <td class="num"><strong>${pf.id}</strong></td><td class="num">${pf.date}</td><td>${pf.customer}</td><td>${pf.seller}</td>
+          <td>${pf.items.length} قلم</td><td class="num" data-cursor="money">${fmtMoney(grand)} ${curLabel()}</td>
+          <td><span class="badge ${st.cls}">${st.label}</span></td>
+          <td><button class="btn btn-primary btn-sm" onclick="openProformaDetail('${pf.id}')">مشاهده و عملیات</button></td>
+        </tr>`;
+      }).join('');
+    }
+    function openProformaDetail(id) {
+      const pf = state.proformas.find(p => p.id === id); if (!pf) return;
+      const sub = pf.items.reduce((s, x) => s + x.total, 0), vat = Math.round(sub * 0.10), grand = sub + vat, st = STATUS_MAP[pf.status];
+      const canInvoice = currentUser && (currentUser.role === 'finance' || currentUser.role === 'admin');
+      document.getElementById('detailModalTitle').textContent = `جزئیات ${pf.id} — ${pf.customer}`;
+      document.getElementById('detailModalBody').innerHTML = `
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <span class="badge ${st.cls}">وضعیت فعلی: ${st.label}</span>
+          <span>تاریخ: <strong class="num">${pf.date}</strong> | بارنامه: <strong>${pf.waybill || 'ثبت نشده'}</strong></span>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>کد محصول</th><th>توضیحات محصول</th><th>دانسیته</th><th>ظرف</th><th>تعداد</th><th>هر واحد کیلو / هر واحد لیتر</th><th>فی کیلو / فی لیتر</th><th>مبلغ کل</th></tr></thead>
+          <tbody>${pf.items.map(it => `<tr><td class="num">${it.code}</td><td>${it.desc}</td><td class="num">${it.density}</td><td>${CONTAINERS[it.container].name} (${it.container})</td><td class="num">${it.qty}</td><td>${it.totalUnits} ${it.unitLabel} (هر ظرف ${it.unitWeight} ${it.unitLabel})</td><td class="num">${fmtMoney(it.unitPrice)} (فی ${it.unitLabel})</td><td class="num">${fmtMoney(it.total)}</td></tr>`).join('')}</tbody>
+          <tfoot>
+            <tr><td colspan="7">جمع پایه</td><td class="num">${fmtMoney(sub)}</td></tr>
+            <tr><td colspan="7">۱۰٪ مالیات بر ارزش افزوده</td><td class="num">${fmtMoney(vat)}</td></tr>
+            <tr><td colspan="7">جمع کل قابل پرداخت (${curLabel()})</td><td class="num">${fmtMoney(grand)}</td></tr>
+          </tfoot>
+        </table></div>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="printProformaDoc('${pf.id}','proforma')" data-cursor="print">🖨️ چاپ پیش‌فاکتور / فاکتور</button>
+          <button class="btn btn-primary btn-sm" onclick="issueFactoryDoc('${pf.id}','production')" data-cursor="print">🏭 صدور مجوز تولید (بدون قیمت)</button>
+          <button class="btn btn-purple btn-sm" onclick="issueFactoryDoc('${pf.id}','dispatch')" data-cursor="print">🚚 صدور مجوز خروج (بدون قیمت)</button>
+          <button class="btn btn-success btn-sm" ${(!canInvoice || pf.status==='invoice') ? 'disabled' : ''} onclick="convertToFinalInvoice('${pf.id}')">${canInvoice ? '✅ تبدیل به فاکتور نهایی' : '🔒 تبدیل به فاکتور (مخصوص واحد مالی)'}</button>
+        </div>`;
+      document.getElementById('detailModal').classList.add('open');
+    }
+    function issueFactoryDoc(id, newStatus) {
+      const pf = state.proformas.find(p => p.id === id); if (!pf) return;
+      if (pf.status !== 'invoice') {
+        pf.status = newStatus;
+        if (newStatus === 'production') pf.prodNote = `در حال ساخت در خط تولید از تاریخ ${state.dateTo}`;
+        if (newStatus === 'dispatch') {
+          pf.waybill = pf.waybill || ('بارنامه ' + Math.floor(100000 + Math.random()*899999));
+          pf.prodNote = `تولید تکمیل شده — آماده خروج / تحویل باربری (${pf.waybill})`;
+        }
+        saveState(); renderProformas(); renderCargoTracking();
+        logAudit(`صدور ${newStatus==='production'?'مجوز تولید':'مجوز خروج'} (بدون قیمت) برای ${pf.id}`);
+      }
+      printProformaDoc(id, newStatus);
+      openProformaDetail(id);
+    }
+    function convertToFinalInvoice(id) {
+      if (!currentUser || (currentUser.role !== 'finance' && currentUser.role !== 'admin')) { toast('دسترسی تبدیل به فاکتور فقط در اختیار واحد مالی است.'); return; }
+      const pf = state.proformas.find(p => p.id === id); if (!pf || pf.status === 'invoice') return;
+      pf.status = 'invoice'; pf.prodNote = 'تسویه و فاکتور نهایی صادر شد';
+      const sub = pf.items.reduce((s, x) => s + x.total, 0), vat = Math.round(sub * 0.10), grand = sub + vat, comm = Math.round(sub * 0.01);
+      const nextVid = state.vouchers.length ? Math.max(...state.vouchers.map(v => v.id)) + 1 : 1001;
+      state.vouchers.push({
+        id: nextVid, date: pf.date, desc: `ثبت خودکار فاکتور نهایی ${pf.id} — ${pf.customer} (پورسانت ۱٪ بدون ارزش افزوده)`,
+        lines: [
+          { acc: '1201', desc: `حساب دریافتنی ${pf.customer}`, dr: grand, cr: 0 },
+          { acc: '4101', desc: `فروش فاکتور ${pf.id}`, dr: 0, cr: sub },
+          { acc: '2201', desc: '۱۰٪ مالیات بر ارزش افزوده', dr: 0, cr: vat },
+          { acc: '5203', desc: `پورسانت ۱٪ فروش فاکتور ${pf.id}`, dr: comm, cr: 0 },
+          { acc: '2202', desc: 'پورسانت پرداختنی واحد فروش', dr: 0, cr: comm }
+        ]
+      });
+      saveState(); logAudit(`تبدیل ${pf.id} به فاکتور نهایی و صدور سند #${nextVid}`);
+      toast(`فاکتور نهایی ${pf.id} صادر و سند #${nextVid} ثبت شد.`);
+      closeModal('detailModal'); refreshAll();
+    }
+    function printProformaDoc(id, mode) {
+      const pf = state.proformas.find(p => p.id === id); if (!pf) return;
+      const hidePrices = (mode === 'production' || mode === 'dispatch');
+      const titleMap = { proforma: pf.status === 'invoice' ? 'فاکتور فروش رسمی' : 'پیش‌فاکتور فروش', production: 'مجوز تولید کارخانه (بدون قیمت)', dispatch: 'مجوز خروج از انبار و نگهبانی (بدون قیمت)' };
+      const sub = pf.items.reduce((s, x) => s + x.total, 0), vat = Math.round(sub * 0.10);
+      document.getElementById('printArea').innerHTML = `
+        <div style="border:2px solid #111;padding:18px;border-radius:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #111;padding-bottom:10px;">
+            <div style="display:flex;align-items:center;gap:12px;">${getLogoHtmlForPrint()}<div><h2 style="margin:0;">شرکت تولیدی رزین پارس پامچال</h2><small>تولیدکننده رنگ‌های صنعتی، دریایی و تینر</small></div></div>
+            <div style="text-align:left;"><strong>${titleMap[mode]}</strong><br/>کد پیگیری: ${pf.id}<br/>تاریخ: ${pf.date}</div>
+          </div>
+          <p style="margin-top:10px;"><strong>خریدار / شرکت:</strong> ${pf.customer} &nbsp;|&nbsp; <strong>توضیحات فنی/خط تولید:</strong> ${pf.prodNote || '-'}</p>
+          <table>
+            <thead><tr><th>کد محصول</th><th>توضیحات محصول</th><th>دانسیته</th><th>ظرف</th><th>تعداد</th><th>هر واحد کیلو / هر واحد لیتر</th>${hidePrices ? '' : '<th>فی کیلو / فی لیتر</th><th>مبلغ کل</th>'}</tr></thead>
+            <tbody>${pf.items.map(it => `<tr><td>${it.code}</td><td>${it.desc}</td><td>${it.density}</td><td>${CONTAINERS[it.container].name} (${it.container})</td><td>${it.qty}</td><td>${it.totalUnits} ${it.unitLabel} (هر ظرف ${it.unitWeight} ${it.unitLabel})</td>${hidePrices ? '' : `<td>${fmtMoney(it.unitPrice)}</td><td>${fmtMoney(it.total)}</td>`}</tr>`).join('')}</tbody>
+            ${hidePrices ? '' : `<tfoot><tr><td colspan="7">جمع پایه</td><td>${fmtMoney(sub)}</td></tr><tr><td colspan="7">۱۰٪ مالیات بر ارزش افزوده</td><td>${fmtMoney(vat)}</td></tr><tr><td colspan="7">جمع کل (${curLabel()})</td><td>${fmtMoney(sub + vat)}</td></tr></tfoot>`}
+          </table>
+          <div style="display:flex;justify-content:space-between;margin-top:34px;font-size:12px;"><span>امضا واحد فروش</span><span>امضا سرپرست تولید / انبار</span><span>امضا واحد مالی / مدیریت</span></div>
+        </div>`;
+      window.print();
+    }
+    function renderCargoTracking() {
+      const q = (document.getElementById('cargoSearch')?.value || '').trim().toLowerCase();
+      const list = state.proformas.filter(p => p.customer.toLowerCase().includes(q) || p.id.toLowerCase().includes(q));
+      document.getElementById('cargoTrackingList').innerHTML = list.map(pf => {
+        const st = STATUS_MAP[pf.status], stepCls = n => st.step > n ? 'done' : (st.step === n ? 'current' : '');
+        return `<div class="card" style="margin:0;background:var(--surface-soft);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong>${pf.customer}</strong><span class="badge ${st.cls}">${pf.id}</span></div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">اقلام: ${pf.items.map(i => `${i.qty} ${CONTAINERS[i.container].name} ${i.desc}`).join(' + ')}</div>
+          <div class="stepper" style="margin-bottom:8px;"><span class="step-dot ${stepCls(1)}">۱. پیش‌فاکتور</span><span class="step-dot ${stepCls(2)}">۲. در حال ساخت</span><span class="step-dot ${stepCls(3)}">۳. مجوز خروج</span><span class="step-dot ${stepCls(4)}">۴. فاکتور نهایی</span></div>
+          <div style="font-size:12px;font-weight:600;">وضعیت زنده بار: ${pf.prodNote || st.label} ${pf.waybill ? `— ${pf.waybill}` : ''}</div>
+        </div>`;
+      }).join('') || '<div style="color:var(--text-muted);">موردی یافت نشد.</div>';
+    }
+    function renderCommission() {
+      const finals = state.proformas.filter(p => p.status === 'invoice');
+      let sumBase = 0, sumComm = 0;
+      document.getElementById('commissionBody').innerHTML = finals.map(pf => {
+        const base = pf.items.reduce((s, x) => s + x.total, 0), grand = Math.round(base * 1.10), comm = Math.round(base * 0.01);
+        sumBase += base; sumComm += comm;
+        return `<tr><td class="num">${pf.id}</td><td class="num">${pf.date}</td><td>${pf.customer}</td><td>${pf.seller}</td><td class="num">${fmtMoney(grand)}</td><td class="num">${fmtMoney(base)}</td><td class="num" style="color:var(--success);font-weight:800;">${fmtMoney(comm)} ${curLabel()}</td></tr>`;
+      }).join('');
+      document.getElementById('commissionSummary').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">تعداد فاکتور نهایی</div><div class="kpi-value num">${finals.length}</div></div>
+        <div class="kpi-card"><div class="kpi-label">مجموع فروش پایه (بدون ۱۰٪ مالیات)</div><div class="kpi-value num">${fmtMoney(sumBase)} ${curLabel()}</div></div>
+        <div class="kpi-card"><div class="kpi-label">جمع کل پورسانت ۱٪ قابل پرداخت</div><div class="kpi-value num" style="color:var(--success)">${fmtMoney(sumComm)} ${curLabel()}</div></div>`;
+    }
+
+    /* 3. JOURNAL & VOUCHER ENTRY */
+    let draftVoucherRows = [{ acc: '1101', desc: '', dr: 0, cr: 0 }, { acc: '4101', desc: '', dr: 0, cr: 0 }];
+    function renderVoucherEntry() {
+      const opts = ACCOUNTS.map(a => `<option value="${a.code}">${a.code} - ${a.name}</option>`).join('');
+      document.getElementById('voucherEntryBody').innerHTML = draftVoucherRows.map((r, i) => `
+        <tr>
+          <td><select class="input" style="padding:6px;" onchange="draftVoucherRows[${i}].acc=this.value">${opts.replace(`value="${r.acc}"`,`value="${r.acc}" selected`)}</select></td>
+          <td><input class="input" style="padding:6px;" value="${r.desc}" oninput="draftVoucherRows[${i}].desc=this.value" /></td>
+          <td class="num-col"><input class="input num" style="padding:6px;" type="number" value="${r.dr}" oninput="draftVoucherRows[${i}].dr=Number(this.value||0);updateVoucherTotals()" /></td>
+          <td class="num-col"><input class="input num" style="padding:6px;" type="number" value="${r.cr}" oninput="draftVoucherRows[${i}].cr=Number(this.value||0);updateVoucherTotals()" /></td>
+          <td><button class="btn btn-danger btn-sm" onclick="draftVoucherRows.splice(${i},1);renderVoucherEntry()">✕</button></td>
+        </tr>`).join('');
+      updateVoucherTotals();
+    }
+    function addVoucherRow() { draftVoucherRows.push({ acc: '1101', desc: '', dr: 0, cr: 0 }); renderVoucherEntry(); }
+    function updateVoucherTotals() {
+      const dr = draftVoucherRows.reduce((s, r) => s + Number(r.dr || 0), 0), cr = draftVoucherRows.reduce((s, r) => s + Number(r.cr || 0), 0);
+      document.getElementById('vTotalDr').textContent = fmtMoney(dr);
+      document.getElementById('vTotalCr').textContent = fmtMoney(cr);
+      document.getElementById('vBalIcon').textContent = (dr > 0 && dr === cr) ? '✅' : '⚠️';
+    }
+    function postNewVoucher() {
+      const date = document.getElementById('vDate').value.trim(), desc = document.getElementById('vDesc').value.trim() || 'سند دستی';
+      const dr = draftVoucherRows.reduce((s, r) => s + Number(r.dr || 0), 0), cr = draftVoucherRows.reduce((s, r) => s + Number(r.cr || 0), 0);
+      if (dr <= 0 || dr !== cr) { toast('خطا: جمع بدهکار و بستانکار سند باید برابر و بزرگ‌تر از صفر باشد.'); return; }
+      const id = state.vouchers.length ? Math.max(...state.vouchers.map(v => v.id)) + 1 : 1001;
+      state.vouchers.push({ id, date, desc, lines: draftVoucherRows.map(r => ({ ...r })) });
+      draftVoucherRows = [{ acc: '1101', desc: '', dr: 0, cr: 0 }, { acc: '4101', desc: '', dr: 0, cr: 0 }];
+      saveState(); logAudit(`ثبت سند حسابداری #${id}: ${desc}`); toast(`سند #${id} با موفقیت ثبت شد.`);
+      renderVoucherEntry(); refreshAll();
+    }
+    function renderJournal() {
+      let sumDr = 0, sumCr = 0;
+      const rows = [];
+      getFilteredVouchers().forEach(v => v.lines.forEach(l => {
+        sumDr += Number(l.dr || 0); sumCr += Number(l.cr || 0);
+        const accObj = ACCOUNTS.find(a => a.code === l.acc);
+        rows.push(`<tr><td class="num">${v.id}</td><td class="num">${v.date}</td><td>${l.acc} - ${accObj ? accObj.name : ''}</td><td>${l.desc || v.desc}</td><td class="num-col" data-cursor="money">${l.dr ? fmtMoney(l.dr) : '-'}</td><td class="num-col" data-cursor="money">${l.cr ? fmtMoney(l.cr) : '-'}</td></tr>`);
+      }));
+      document.getElementById('journalBody').innerHTML = rows.join('');
+      document.getElementById('jSumDr').textContent = fmtMoney(sumDr);
+      document.getElementById('jSumCr').textContent = fmtMoney(sumCr);
+    }
+    function exportJournalCSV() {
+      const lines = [['شماره سند','تاریخ','کد حساب','شرح','بدهکار','بستانکار']];
+      getFilteredVouchers().forEach(v => v.lines.forEach(l => lines.push([v.id, v.date, l.acc, l.desc || v.desc, l.dr, l.cr])));
+      downloadCSV('taraz360_journal.csv', lines);
+    }
+    function printJournal() {
+      document.getElementById('printArea').innerHTML = `<div style="display:flex;align-items:center;gap:12px;">${getLogoHtmlForPrint()}<h2>دفتر روزنامه شرکت تولیدی رزین پارس پامچال (${state.dateFrom} تا ${state.dateTo})</h2></div>` + document.querySelector('#sec-journal .table-wrap:last-child').innerHTML;
+      window.print();
+    }
+
+    /* 4. LEDGER & 6-COLUMN TRIAL BALANCE */
+    function renderLedgerAndTB() {
+      const sel = document.getElementById('glAccountSelect');
+      if (!sel.options.length) sel.innerHTML = ACCOUNTS.map(a => `<option value="${a.code}">${a.code} - ${a.name}</option>`).join('');
+      const code = sel.value, acc = ACCOUNTS.find(a => a.code === code);
+      let runBal = 0; const glRows = [];
+      getFilteredVouchers().forEach(v => v.lines.filter(l => l.acc === code).forEach(l => {
+        runBal += (acc.type === 'asset' || acc.type === 'expense') ? (l.dr - l.cr) : (l.cr - l.dr);
+        glRows.push(`<tr><td class="num">${v.id}</td><td class="num">${v.date}</td><td>${l.desc || v.desc}</td><td class="num-col">${fmtMoney(l.dr)}</td><td class="num-col">${fmtMoney(l.cr)}</td><td class="num-col">${fmtMoney(runBal)}</td></tr>`);
+      }));
+      document.getElementById('glBody').innerHTML = glRows.join('') || '<tr><td colspan="6" style="text-align:center;">گردشی در این بازه ثبت نشده است.</td></tr>';
+
+      const balMap = computeAccountBalances(getFilteredVouchers());
+      let tDr = 0, tCr = 0, mDr = 0, mCr = 0;
+      document.getElementById('tbBody').innerHTML = Object.values(balMap).filter(a => a.dr || a.cr).map(a => {
+        const netDr = a.dr > a.cr ? a.dr - a.cr : 0, netCr = a.cr > a.dr ? a.cr - a.dr : 0;
+        tDr += a.dr; tCr += a.cr; mDr += netDr; mCr += netCr;
+        return `<tr><td class="num">${a.code}</td><td>${a.name}</td><td class="num-col">${fmtMoney(a.dr)}</td><td class="num-col">${fmtMoney(a.cr)}</td><td class="num-col">${fmtMoney(netDr)}</td><td class="num-col">${fmtMoney(netCr)}</td><td class="num-col">${fmtMoney(netDr)}</td><td class="num-col">${fmtMoney(netCr)}</td></tr>`;
+      }).join('');
+      document.getElementById('tbFoot').innerHTML = `<tr><td colspan="2">جمع کل تراز آزمایشی ۶ ستونی</td><td class="num-col">${fmtMoney(tDr)}</td><td class="num-col">${fmtMoney(tCr)}</td><td class="num-col">${fmtMoney(mDr)}</td><td class="num-col">${fmtMoney(mCr)}</td><td class="num-col">${fmtMoney(mDr)}</td><td class="num-col">${fmtMoney(mCr)}</td></tr>`;
+    }
+    function exportTrialBalanceCSV() {
+      const balMap = computeAccountBalances(getFilteredVouchers());
+      const rows = [['کد','نام حساب','گردش بدهکار','گردش بستانکار','مانده بدهکار','مانده بستانکار']];
+      Object.values(balMap).filter(a => a.dr || a.cr).forEach(a => rows.push([a.code, a.name, a.dr, a.cr, Math.max(0, a.dr-a.cr), Math.max(0, a.cr-a.dr)]));
+      downloadCSV('taraz360_trial_balance.csv', rows);
+    }
+
+    /* 5. FINANCIAL STATEMENTS & CLOSING */
+    function renderStatements() {
+      const bal = computeAccountBalances(getFilteredVouchers());
+      const revs = Object.values(bal).filter(a => a.type === 'revenue' && a.bal !== 0);
+      const exps = Object.values(bal).filter(a => a.type === 'expense' && a.bal !== 0);
+      const sumRev = revs.reduce((s,a)=>s+a.bal,0), sumExp = exps.reduce((s,a)=>s+a.bal,0), net = sumRev - sumExp;
+      document.getElementById('incomeStatementBox').innerHTML = `<table><tbody>${revs.map(r=>`<tr><td>${r.name}</td><td class="num-col">${fmtMoney(r.bal)}</td></tr>`).join('')}<tr><td><strong>جمع درآمدها</strong></td><td class="num-col"><strong>${fmtMoney(sumRev)}</strong></td></tr>${exps.map(e=>`<tr><td>${e.name}</td><td class="num-col">(${fmtMoney(e.bal)})</td></tr>`).join('')}<tr><td><strong>سود (زیان) خالص دوره (${curLabel()})</strong></td><td class="num-col" style="color:var(--success)"><strong>${fmtMoney(net)}</strong></td></tr></tbody></table>`;
+
+      const assets = Object.values(bal).filter(a => a.type === 'asset' && a.bal !== 0);
+      const liabs = Object.values(bal).filter(a => a.type === 'liability' && a.bal !== 0);
+      const eqs = Object.values(bal).filter(a => a.type === 'equity' && a.bal !== 0);
+      const sumA = assets.reduce((s,a)=>s+a.bal,0), sumL = liabs.reduce((s,a)=>s+a.bal,0), sumE = eqs.reduce((s,a)=>s+a.bal,0) + net;
+      document.getElementById('balanceSheetBox').innerHTML = `<table><tbody>${assets.map(a=>`<tr><td>دارایی: ${a.name}</td><td class="num-col">${fmtMoney(a.bal)}</td></tr>`).join('')}<tr><td><strong>جمع دارایی‌ها</strong></td><td class="num-col"><strong>${fmtMoney(sumA)}</strong></td></tr>${liabs.map(l=>`<tr><td>بدهی: ${l.name}</td><td class="num-col">${fmtMoney(l.bal)}</td></tr>`).join('')}${eqs.map(q=>`<tr><td>سرمایه: ${q.name}</td><td class="num-col">${fmtMoney(q.bal)}</td></tr>`).join('')}<tr><td>سود خالص دوره جاری</td><td class="num-col">${fmtMoney(net)}</td></tr><tr><td><strong>جمع بدهی‌ها و حقوق صاحبان سهام</strong></td><td class="num-col"><strong>${fmtMoney(sumL + sumE)}</strong></td></tr></tbody></table>`;
+    }
+    function runYearEndClosing() {
+      const bal = computeAccountBalances(getFilteredVouchers());
+      const lines = []; let net = 0;
+      Object.values(bal).forEach(a => {
+        if (a.type === 'revenue' && a.bal > 0) { lines.push({ acc: a.code, desc: 'بستن حساب موقت درآمد', dr: a.bal, cr: 0 }); net += a.bal; }
+        if (a.type === 'expense' && a.bal > 0) { lines.push({ acc: a.code, desc: 'بستن حساب موقت هزینه', dr: 0, cr: a.bal }); net -= a.bal; }
+      });
+      if (!lines.length) { toast('حساب موقتی برای بستن وجود ندارد.'); return; }
+      lines.push(net >= 0 ? { acc: '3201', desc: 'انتقال سود خالص به سود انباشته', dr: 0, cr: net } : { acc: '3201', desc: 'انتقال زیان خالص به سود انباشته', dr: Math.abs(net), cr: 0 });
+      const id = Math.max(...state.vouchers.map(v => v.id)) + 1;
+      state.vouchers.push({ id, date: state.dateTo, desc: 'سند بستن حساب‌های موقت پایان سال مالی و انتقال به سود انباشته', lines });
+      saveState(); logAudit(`اجرای بستن حساب‌های پایان سال و صدور سند #${id}`);
+      toast(`حساب‌های موقت بسته شد و سند #${id} ثبت گردید.`); refreshAll();
+    }
+    function printStatements() {
+      document.getElementById('printArea').innerHTML = `<div style="display:flex;align-items:center;gap:12px;">${getLogoHtmlForPrint()}<h2>صورت‌های مالی شرکت تولیدی رزین پارس پامچال</h2></div>` + document.getElementById('incomeStatementBox').innerHTML + '<hr/>' + document.getElementById('balanceSheetBox').innerHTML;
+      window.print();
+    }
+
+    /* 6. BOM & INVENTORY */
+    function calcBOM() {
+      const d = parseFloat(document.getElementById('bomDensity').value) || 1;
+      const baseCost = (parseFloat(document.getElementById('bomResin').value)||0) + (parseFloat(document.getElementById('bomPigment').value)||0) + (parseFloat(document.getElementById('bomOverhead').value)||0);
+      const waste = parseFloat(document.getElementById('bomWaste').value) || 0, sell = parseFloat(document.getElementById('bomSell').value) || 0;
+      const totalKgCost = Math.round(baseCost * (1 + waste / 100)), can20Kg = +(20 * d).toFixed(2), canCost = Math.round(totalKgCost * can20Kg);
+      const margin = sell ? (((sell - totalKgCost) / sell) * 100).toFixed(1) : 0;
+      document.getElementById('bomResult').innerHTML = `<div>بهای تمام شده هر کیلو: <strong class="num">${fmtMoney(totalKgCost)} ${curLabel()}</strong></div><div>وزن هر حلب ۲۰ لیتری (C): <strong class="num">${can20Kg} کیلوگرم</strong> — بهای تمام شده هر حلب: <strong class="num">${fmtMoney(canCost)} ${curLabel()}</strong></div><div>حاشیه سود ناخالص محصول: <strong style="color:var(--success)">${margin}%</strong></div>`;
+    }
+    function renderInventory() {
+      const sel = document.getElementById('invItemSelect');
+      if (!sel.options.length) sel.innerHTML = state.inventory.map((it,i) => `<option value="${i}">${it.code} - ${it.name}</option>`).join('');
+      document.getElementById('invBody').innerHTML = state.inventory.map(it => `<tr><td class="num">${it.code}</td><td>${it.name}</td><td class="num">${it.qty.toLocaleString('en-US')}</td><td class="num">${fmtMoney(it.unitCost)}</td><td class="num">${fmtMoney(it.qty * it.unitCost)}</td></tr>`).join('');
+    }
+    function recordInventoryMove(dir) {
+      const idx = parseInt(document.getElementById('invItemSelect').value) || 0, qty = parseFloat(document.getElementById('invQty').value) || 0;
+      if (qty <= 0) return;
+      const it = state.inventory[idx];
+      if (dir === 'out' && it.qty < qty) { toast('موجودی انبار کافی نیست.'); return; }
+      it.qty += (dir === 'in' ? qty : -qty);
+      const amt = Math.round(qty * it.unitCost), id = Math.max(...state.vouchers.map(v => v.id)) + 1;
+      state.vouchers.push({
+        id, date: state.dateTo, desc: `${dir==='in'?'رسید':'حواله خروج'} انبار (${it.name}) — روش ${document.getElementById('invMethod').value}`,
+        lines: dir === 'in' ? [{ acc: '1301', desc: it.name, dr: amt, cr: 0 }, { acc: '2101', desc: 'بستانکار خرید انبار', dr: 0, cr: amt }] : [{ acc: '5101', desc: it.name, dr: amt, cr: 0 }, { acc: '1302', desc: 'خروج از انبار', dr: 0, cr: amt }]
+      });
+      saveState(); logAudit(`ثبت ${dir==='in'?'رسید':'حواله'} انبار برای ${it.name} و صدور سند #${id}`);
+      toast(`سند انبار #${id} ثبت شد.`); refreshAll();
+    }
+
+    /* 7. CHECKS & AGING */
+    function renderChecks() {
+      document.getElementById('checksBody').innerHTML = state.checks.map((c, i) => `
+        <tr><td><span class="badge ${c.kind==='دریافتنی'?'badge-green':'badge-red'}">${c.kind}</span></td><td class="num">${c.sayad}</td><td>${c.party}</td><td class="num">${c.due}</td><td class="num">${fmtMoney(c.amount)} ${curLabel()}</td><td><span class="badge ${c.status.includes('پاس')?'badge-green':'badge-yellow'}">${c.status}</span></td><td><button class="btn btn-outline btn-sm" onclick="passCheck(${i})" ${c.status==='پاس شده'?'disabled':''}>ثبت وصول/پاس</button></td></tr>`).join('');
+      document.getElementById('agingBody').innerHTML = `
+        <tr><td>شرکت کشتی‌سازی خلیج فارس</td><td class="num">${fmtMoney(247400000)}</td><td class="num">${fmtMoney(200000000)}</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>${fmtMoney(447400000)}</strong></td></tr>
+        <tr><td>صنایع فلزی سپهر</td><td class="num">0</td><td class="num">0</td><td class="num">${fmtMoney(190000000)}</td><td class="num">0</td><td class="num"><strong>${fmtMoney(190000000)}</strong></td></tr>`;
+    }
+    function passCheck(i) { state.checks[i].status = 'پاس شده'; saveState(); logAudit(`پاس شدن چک صیادی ${state.checks[i].sayad}`); toast('وضعیت چک به‌روزرسانی شد.'); renderChecks(); renderDashboard(); }
+    function openAlarmModal() {
+      const checksHtml = state.checks.filter(c => c.status !== 'پاس شده').map(c => `<div class="card" style="padding:10px;margin-bottom:8px;background:var(--surface-soft);">🔔 چک ${c.kind} <strong>${c.party}</strong> — سررسید <span class="num">${c.due}</span> — مبلغ <strong class="num">${fmtMoney(c.amount)} ${curLabel()}</strong> (${c.status})</div>`).join('');
+      document.getElementById('detailModalTitle').textContent = '🔔 مرکز آلارم چک‌ها، قراردادها و تولدها';
+      document.getElementById('detailModalBody').innerHTML = checksHtml + `<div class="card" style="padding:10px;background:var(--gold-soft);">🎂 یادآور تولد همکاران: مبینا مینایی و رضا حسینی</div>`;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    /* 8. HR, PAYROLL, DISKETTES & ADVANCED BIRTHDAY STUDIO */
+    function switchHrTab(tab, btn) {
+      ['personnel','payroll','diskettes'].forEach(t => document.getElementById('hr-' + t).style.display = (t === tab) ? 'block' : 'none');
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function calcEmployeePay(e) {
+      const daily = e.base / 30, gross = Math.round(daily * e.days + (e.overtime * (daily / 7.33) * 1.4) + 3200000);
+      const bimehEmp = Math.round(gross * 0.07), tax = gross > 22000000 ? Math.round((gross - 22000000) * 0.10) : 0;
+      return { gross, bimehEmp, tax, net: gross - bimehEmp - tax, eidi: Math.round((e.base * 2) / 12), sanavat: Math.round(e.base / 12) };
+    }
+    function renderHR() {
+      document.getElementById('hrBody').innerHTML = state.employees.map(e => `
+        <tr><td><strong>${e.name}</strong></td><td>${e.role}</td><td class="num">${e.bimehNo}</td><td class="num">${e.bday}</td><td class="num">${e.contractEnd}</td><td>${e.bank} <small class="num">(${e.iban.slice(0,12)}...)</small></td><td><button class="btn btn-gold btn-sm" onclick="openBirthdayModal('${e.name}')" data-cursor="birthday">🎂 استودیوی جشن تولد</button></td></tr>`).join('');
+      document.getElementById('payrollBody').innerHTML = state.employees.map((e, i) => {
+        const p = calcEmployeePay(e);
+        return `<tr><td><strong>${e.name}</strong></td><td><input class="input num" style="width:66px;padding:4px;" type="number" value="${e.days}" onchange="state.employees[${i}].days=Number(this.value||30);saveState();renderHR()" /></td><td><input class="input num" style="width:60px;padding:4px;" type="number" value="${e.leave}" onchange="state.employees[${i}].leave=Number(this.value||0);saveState();renderHR()" /></td><td><input class="input num" style="width:66px;padding:4px;" type="number" value="${e.overtime}" onchange="state.employees[${i}].overtime=Number(this.value||0);saveState();renderHR()" /></td><td class="num">${fmtMoney(p.gross)}</td><td class="num">${fmtMoney(p.bimehEmp + p.tax)}</td><td class="num" style="color:var(--success);font-weight:800;">${fmtMoney(p.net)}</td><td class="num">${fmtMoney(p.eidi)}</td><td class="num">${fmtMoney(p.sanavat)}</td><td><button class="btn btn-outline btn-sm" onclick="printPayslip('${e.id}')" data-cursor="print">🖨️</button></td></tr>`;
+      }).join('');
+    }
+    function postPayrollVoucher() {
+      const totalGross = state.employees.reduce((s, e) => s + calcEmployeePay(e).gross, 0), id = Math.max(...state.vouchers.map(v => v.id)) + 1;
+      state.vouchers.push({ id, date: state.dateTo, desc: 'سند جامع حقوق و دستمزد ماهانه پرسنل پارس پامچال', lines: [{ acc: '5201', desc: 'هزینه حقوق و مزایا', dr: totalGross, cr: 0 }, { acc: '2202', desc: 'حقوق و بیمه پرداختنی', dr: 0, cr: totalGross }] });
+      saveState(); logAudit(`صدور سند حقوق #${id}`); toast(`سند حقوق #${id} ثبت شد.`); refreshAll();
+    }
+    function printPayslip(empId) {
+      const e = state.employees.find(x => x.id === empId), p = calcEmployeePay(e);
+      document.getElementById('printArea').innerHTML = `<div style="border:2px solid #111;padding:16px;"><div style="display:flex;align-items:center;gap:12px;">${getLogoHtmlForPrint()}<h3>فیش حقوقی — شرکت تولیدی رزین پارس پامچال</h3></div><p>نام: <strong>${e.name}</strong> | سمت: ${e.role} | کارکرد: ${e.days} روز | مرخصی: ${e.leave} روز | اضافه‌کار: ${e.overtime} ساعت</p><table><tr><th>حقوق و مزایا</th><td>${fmtMoney(p.gross)} ${curLabel()}</td></tr><tr><th>بیمه سهم کارگر (۷٪)</th><td>${fmtMoney(p.bimehEmp)} ${curLabel()}</td></tr><tr><th>مالیات حقوق</th><td>${fmtMoney(p.tax)} ${curLabel()}</td></tr><tr><th>خالص پرداختی</th><td><strong>${fmtMoney(p.net)} ${curLabel()}</strong></td></tr><tr><th>ذخیره ماهانه عیدی / سنوات</th><td>${fmtMoney(p.eidi)} / ${fmtMoney(p.sanavat)} ${curLabel()}</td></tr></table></div>`;
+      window.print();
+    }
+
+    function downloadTextFile(filename, content) {
+      const blob = new Blob(['\uFEFF' + content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+      document.getElementById('diskettePreview').textContent = content;
+    }
+    function downloadBimehFile(type) {
+      const totalGross = state.employees.reduce((s, e) => s + calcEmployeePay(e).gross * 10, 0);
+      const content = type === 'DSKKAR'
+        ? `DSK_ID=0198451200\nDSK_NAME=PARS_PAMCHAL_RESIN\nDSK_YY=1405\nDSK_MM=09\nDSK_NUM=${state.employees.length}\nDSK_TDD=${state.employees.reduce((s,e)=>s+e.days,0)}\nDSK_TMAH=${totalGross}\nDSK_BIMEH_EMP=${Math.round(totalGross*0.07)}\nDSK_BIMEH_KAR=${Math.round(totalGross*0.23)}`
+        : 'BIMEH_NO,NAME,DAYS,GROSS_RIAL,EMP_7PCT,KAR_23PCT\n' + state.employees.map(e => { const g = calcEmployeePay(e).gross * 10; return `${e.bimehNo},${e.name},${e.days},${g},${Math.round(g*0.07)},${Math.round(g*0.23)}`; }).join('\n');
+      downloadTextFile(`${type}00.TXT`, content); logAudit(`تولید فایل تامین اجتماعی ${type}`); toast(`فایل ${type} دانلود شد.`);
+    }
+    function downloadBankDiskette() {
+      const bank = document.getElementById('bankSelect').value;
+      const rows = state.employees.map((e, i) => `${i+1},${e.iban},${calcEmployeePay(e).net * 10},${e.name},حقوق_پارس_پامچال`).join('\n');
+      downloadTextFile(`Payroll_${bank}_1405.txt`, `BANK=${bank}\nCOMPANY=PARS_PAMCHAL_RESIN\nDATE=${state.dateTo}\nROW,IBAN,NET_RIAL,NAME,DESC\n${rows}`);
+      logAudit(`تولید دیسکت حقوق بانک ${bank}`); toast(`دیسکت پرداخت حقوق بانک ${bank} دانلود شد.`);
+    }
+    function downloadMoadian(fmt) {
+      const finals = state.proformas.filter(p => p.status === 'invoice');
+      if (fmt === 'JSON') {
+        downloadTextFile('Moadian_ParsPamchal.json', JSON.stringify(finals.map(pf => { const b = pf.items.reduce((s,x)=>s+x.total,0)*10; return { taxId: 'A1B2C3'+pf.id, invoiceType: 1, date: pf.date, buyer: pf.customer, baseRial: b, vat10Rial: Math.round(b*0.1), totalRial: Math.round(b*1.1) }; }), null, 2));
+      } else {
+        const rows = [['شماره فاکتور','نوع','تاریخ','خریدار','مبلغ پایه ریال','ارزش افزوده ۱۰٪ ریال','جمع کل ریال']];
+        finals.forEach(pf => { const b = pf.items.reduce((s,x)=>s+x.total,0)*10; rows.push([pf.id, 'تایپ ۱', pf.date, pf.customer, b, Math.round(b*0.1), Math.round(b*1.1)]); });
+        downloadCSV('Moadian_ParsPamchal.csv', rows);
+        document.getElementById('diskettePreview').textContent = rows.map(r => r.join(',')).join('\n');
+      }
+      logAudit(`تولید خروجی سامانه مودیان (${fmt})`); toast(`فایل سامانه مودیان (${fmt}) آماده شد.`);
+    }
+
+    /* ADVANCED BIRTHDAY CELEBRATION STUDIO LOGIC */
+    let fwAnimId = null, bdayAudioCtx = null, bdayPlaying = false, activeBdayName = '';
+    const BDAY_TEMPLATES = [
+      (name) => `همکار گرامی، سرکار خانم / جناب آقای ${name} عزیز؛\nزادروزتان را از صمیم قلب تبریک عرض می‌کنیم. حضور ارزشمند، تعهد و تخصص شما مایه افتخار خانواده بزرگ شرکت تولیدی رزین پارس پامچال است. برایتان سالی سرشار از تندرستی، آرامش و درخشش روزافزون آرزومندیم.`,
+      (name) => `${name} عزیز و دوست‌داشتنی؛\nتولدت مبارک! آرزو می‌کنیم فصل جدید زندگی‌ات به زیبایی درخشان‌ترین رنگ‌های دنیا، سرشار از لحظه‌های ناب، لبخندهای ماندگار و موفقیت‌های بزرگ باشد. همیشه بدرخشی! ✨🎂`,
+      (name) => `با درود و بهترین شادباش‌ها به مناسبت زادروز ${name} گرامی؛\nهمچون رنگ‌های ماندگار و درخشان پارس پامچال، حضور شما نیز به تیم ما طراوت و استحکام می‌بخشد. سالروز تولدتان فرخنده و تمام روزهای پیش رویتان پر از برکت و پیروزی باد. 🌟`
+    ];
+    function openBirthdayModal(name) {
+      activeBdayName = name;
+      const m = document.getElementById('birthdayModal');
+      document.getElementById('bdayPersonName').textContent = `🎉 ${name} عزیز، تولدت مبارک! 🎉`;
+      document.getElementById('giftMessage').textContent = '';
+      applyBdayTemplate(0);
+      relightCandles();
+      m.querySelectorAll('.balloon').forEach(b => b.remove());
+      const colors = ['#eab308','#38bdf8','#f43f5e','#a855f7','#34d399','#fb923c'];
+      for (let i = 0; i < 14; i++) {
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        b.style.left = (4 + Math.random() * 90) + '%';
+        b.style.background = colors[i % colors.length];
+        b.style.animationDelay = (Math.random() * 5) + 's';
+        b.onclick = () => { b.style.transform = 'scale(1.7)'; b.style.opacity = '0'; setTimeout(() => b.remove(), 180); };
+        m.appendChild(b);
+      }
+      m.classList.add('open');
+      startFireworks();
+    }
+    function setBdayTheme(t) {
+      const m = document.getElementById('birthdayModal');
+      m.classList.remove('bday-theme-gold', 'bday-theme-galaxy', 'bday-theme-marine');
+      m.classList.add('bday-theme-' + t);
+    }
+    function applyBdayTemplate(idx) {
+      document.getElementById('bdayGreetingText').value = BDAY_TEMPLATES[idx](activeBdayName || 'همکار گرامی');
+    }
+    function blowCandle(el) { el.classList.add('blown'); }
+    function blowAllCandles() {
+      document.querySelectorAll('#bdayCandles .candle').forEach(c => c.classList.add('blown'));
+      toast('🎂 تمام شمع‌ها فوت شدند! آرزویت برآورده شود!');
+    }
+    function relightCandles() { document.querySelectorAll('#bdayCandles .candle').forEach(c => c.classList.remove('blown')); }
+    function openGiftBox() {
+      document.getElementById('giftMessage').textContent = `🎁 هدیه ویژه مدیریت شرکت تولیدی رزین پارس پامچال برای ${activeBdayName}: بن هدیه نقدی + یک روز مرخصی تشویقی تولد!`;
+    }
+    function toggleBirthdayMusic() {
+      if (bdayPlaying) {
+        if (bdayAudioCtx) { bdayAudioCtx.close(); bdayAudioCtx = null; }
+        bdayPlaying = false;
+        document.getElementById('bdayMusicBtn').textContent = '🎵 پخش آهنگ تولدت مبارک';
+        return;
+      }
+      try {
+        bdayAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        bdayPlaying = true;
+        document.getElementById('bdayMusicBtn').textContent = '⏹️ توقف آهنگ';
+        const notes = [261.6,261.6,293.7,261.6,349.2,329.6, 261.6,261.6,293.7,261.6,392.0,349.2, 261.6,261.6,523.2,440.0,349.2,329.6,293.7];
+        const times = [0,0.3,0.6,1.0,1.4,1.8, 2.5,2.8,3.1,3.5,3.9,4.3, 5.0,5.3,5.6,6.0,6.4,6.8,7.2];
+        notes.forEach((f, i) => {
+          const osc = bdayAudioCtx.createOscillator(), gain = bdayAudioCtx.createGain();
+          osc.type = 'triangle'; osc.frequency.value = f;
+          gain.gain.setValueAtTime(0.14, bdayAudioCtx.currentTime + times[i]);
+          gain.gain.exponentialRampToValueAtTime(0.001, bdayAudioCtx.currentTime + times[i] + 0.34);
+          osc.connect(gain); gain.connect(bdayAudioCtx.destination);
+          osc.start(bdayAudioCtx.currentTime + times[i]);
+          osc.stop(bdayAudioCtx.currentTime + times[i] + 0.36);
+        });
+        setTimeout(() => { if (bdayPlaying) toggleBirthdayMusic(); }, 7800);
+      } catch (e) {}
+    }
+    function printBirthdayCard() {
+      const msg = document.getElementById('bdayGreetingText').value.replace(/\n/g, '<br/>');
+      document.getElementById('printArea').innerHTML = `
+        <div style="border:4px double #b45309;padding:34px;border-radius:18px;text-align:center;background:#fffbeb;">
+          <div style="display:flex;justify-content:center;margin-bottom:14px;">${getLogoHtmlForPrint()}</div>
+          <div style="font-size:13px;color:#b45309;font-weight:700;">شرکت تولیدی رزین پارس پامچال</div>
+          <h1 style="margin:14px 0;color:#0f172a;font-size:26px;">🎉 ${activeBdayName} عزیز، تولدت مبارک! 🎉</h1>
+          <p style="font-size:15px;line-height:2.1;color:#1e293b;max-width:560px;margin:0 auto 24px;">${msg}</p>
+          <div style="font-size:12px;color:#64748b;border-top:1px solid #cbd5e1;padding-top:12px;">با تقدیم احترام — مدیریت و خانواده بزرگ رزین پارس پامچال</div>
+        </div>`;
+      window.print();
+    }
+    function closeBirthdayModal() {
+      document.getElementById('birthdayModal').classList.remove('open');
+      if (fwAnimId) cancelAnimationFrame(fwAnimId);
+      if (bdayPlaying) toggleBirthdayMusic();
+    }
+    function startFireworks() {
+      const canvas = document.getElementById('fireworksCanvas'), ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      const sparks = Array.from({length: 85}, () => ({
+        x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+        vx: (Math.random()-0.5)*2.6, vy: (Math.random()-0.5)*2.6,
+        c: Math.random() > 0.4 ? '#fde047' : `hsl(${Math.random()*360},90%,68%)`,
+        r: 1.5 + Math.random()*3
+      }));
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        sparks.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fillStyle = p.c; ctx.fill();
+        });
+        fwAnimId = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    /* 9. WHAT-IF SIMULATOR */
+    function runWhatIf() {
+      const mChg = Number(document.getElementById('wiMat').value), pChg = Number(document.getElementById('wiPrice').value), fChg = Number(document.getElementById('wiFix').value);
+      document.getElementById('wiMatVal').textContent = mChg + '%'; document.getElementById('wiPriceVal').textContent = pChg + '%'; document.getElementById('wiFixVal').textContent = fChg + '%';
+      const bal = computeAccountBalances(getFilteredVouchers());
+      const baseRev = (bal['4101']?.bal || 0) + (bal['4102']?.bal || 0) || 1614000000;
+      const baseVar = (bal['5101']?.bal || 0) || 740000000;
+      const baseFix = ((bal['5201']?.bal || 0) + (bal['5202']?.bal || 0)) || 310000000;
+      const simRev = Math.round(baseRev * (1 + pChg / 100)), simVar = Math.round(baseVar * (1 + mChg / 100)), simFix = Math.round(baseFix * (1 + fChg / 100));
+      const simProfit = simRev - simVar - simFix, breakEven = Math.round(simFix / Math.max(0.05, (simRev - simVar) / simRev));
+      document.getElementById('whatIfKPIs').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">درآمد شبیه‌سازی شده</div><div class="kpi-value num">${fmtMoney(simRev)} ${curLabel()}</div></div>
+        <div class="kpi-card"><div class="kpi-label">سود خالص جدید</div><div class="kpi-value num" style="color:${simProfit>=0?'var(--success)':'var(--danger)'}">${fmtMoney(simProfit)} ${curLabel()}</div></div>
+        <div class="kpi-card"><div class="kpi-label">نقطه سر به سر فروش</div><div class="kpi-value num" style="color:var(--primary)">${fmtMoney(breakEven)} ${curLabel()}</div></div>`;
+      if (whatIfChartInst) whatIfChartInst.destroy();
+      whatIfChartInst = new Chart(document.getElementById('whatIfChart'), {
+        type: 'bar',
+        data: { labels: ['درآمد جدید', 'هزینه متغیر مواد', 'هزینه ثابت', 'نقطه سر به سر', 'سود خالص'], datasets: [{ data: [simRev, simVar, simFix, breakEven, simProfit], backgroundColor: ['#38bdf8','#eab308','#a78bfa','#94a3b8','#34d399'], borderRadius: 8 }] },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+      });
+    }
+
+    /* 10. AI CFO & PAYMENT PRIORITIZATION */
+    function renderPaymentQueue() {
+      let budget = Number(document.getElementById('aiBudgetInput').value) || 0;
+      const scored = state.payablesQueue.map(item => {
+        const score = Math.min(100, Math.round(item.legal * 0.42 + item.ops * 0.30 + Math.max(0, 100 - item.dueDays * 3) * 0.18 + (item.discount * 15) * 0.10));
+        let tag = 'استاندارد', cls = 'badge-blue', reason = 'پرداخت عادی طبق برنامه';
+        if (score >= 85) { tag = 'بحرانی'; cls = 'badge-red'; reason = 'ریسک بالای چک صیادی/قانونی و توقف تولید'; }
+        else if (item.discount >= 3) { tag = 'فرصت تخفیف'; cls = 'badge-green'; reason = `تخفیف ${item.discount}٪ پرداخت زودهنگام`; }
+        else if (score >= 70) { tag = 'فوری'; cls = 'badge-yellow'; reason = 'حساسیت عملیاتی خط تولید'; }
+        else if (score < 50) { tag = 'قابل تعویق'; cls = 'badge-gray'; reason = 'ریسک پایین — مناسب مذاکره تمدید'; }
+        return { ...item, score, tag, cls, reason };
+      }).sort((a, b) => b.score - a.score);
+
+      document.getElementById('aiQueueBody').innerHTML = scored.map((it, idx) => {
+        const payToday = budget >= it.amount; if (payToday) budget -= it.amount;
+        return `<tr><td>#${idx + 1}</td><td><strong>${it.title}</strong></td><td class="num">${fmtMoney(it.amount)} ${curLabel()}</td><td><strong class="num">${it.score}/100</strong></td><td><span class="badge ${it.cls}">${it.tag}</span></td><td style="font-size:12px;">${it.reason}</td><td><span class="badge ${payToday?'badge-green':'badge-purple'}">${payToday ? '✅ پرداخت امروز' : '⏳ مذاکره تعویق'}</span></td><td>${payToday ? `<button class="btn btn-success btn-sm" onclick="payQueueItem('${it.id}')">صدور سند پرداخت</button>` : `<button class="btn btn-outline btn-sm" onclick="showDeferralText('${it.title}')">متن تمدید</button>`}</td></tr>`;
+      }).join('');
+    }
+    function payQueueItem(id) {
+      const idx = state.payablesQueue.findIndex(x => x.id === id); if (idx === -1) return;
+      const it = state.payablesQueue[idx], vid = Math.max(...state.vouchers.map(v => v.id)) + 1;
+      state.vouchers.push({ id: vid, date: state.dateTo, desc: `پرداخت هوشمند اولویت‌دار: ${it.title}`, lines: [{ acc: it.acc, desc: it.title, dr: it.amount, cr: 0 }, { acc: '1101', desc: 'پرداخت از بانک ملت', dr: 0, cr: it.amount }] });
+      state.payablesQueue.splice(idx, 1); saveState(); logAudit(`پرداخت اولویت‌دار ${it.title} و صدور سند #${vid}`); toast(`سند پرداخت #${vid} ثبت شد.`); refreshAll();
+    }
+    function showDeferralText(title) {
+      document.getElementById('detailModalTitle').textContent = '📩 متن پیشنهادی درخواست تمدید سررسید';
+      document.getElementById('detailModalBody').innerHTML = `<p style="line-height:1.9;background:var(--surface-soft);padding:14px;border-radius:12px;">با سلام و احترام،<br/>همکار گرامی، ضمن قدردانی از همکاری مستمر با <strong>شرکت تولیدی رزین پارس پامچال</strong>، خواهشمند است با تمدید ۷ روزه سررسید «${title}» موافقت فرمایید. تسویه کامل در تاریخ جدید تضمین می‌گردد.<br/>با تشکر — واحد مالی رزین پارس پامچال</p>`;
+      document.getElementById('detailModal').classList.add('open');
+    }
+    async function sendAiMessage() {
+      const inp = document.getElementById('aiPromptInput'), q = inp.value.trim(); if (!q) return;
+      inp.value = ''; const box = document.getElementById('aiChatBox');
+      box.innerHTML += `<div class="chat-msg user">${q}</div>`; box.scrollTop = box.scrollHeight;
+      const bal = computeAccountBalances(getFilteredVouchers());
+      const cash = (bal['1101']?.bal || 0) + (bal['1102']?.bal || 0), rev = (bal['4101']?.bal || 0) + (bal['4102']?.bal || 0);
+      const offlineReply = `📊 تحلیل زنده داده‌های رزین پارس پامچال:\n• موجودی نقد و بانک فعلی: ${fmtMoney(cash)} ${curLabel()}\n• درآمد فروش در بازه انتخابی: ${fmtMoney(rev)} ${curLabel()}\n• پیشنهاد CFO: ابتدا چک صیادی تامین‌کننده رزین (۳۸۰ میلیون) و بیمه پرسنل را تسویه کنید؛ سپس فاکتور هاردنر با ۴٪ تخفیف نقدی در اولویت سوم قرار دارد و هزینه‌های تبلیغات قابل تعویق است.`;
+      try {
+        const apiKey = "";
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: `Context: Pars Pamchal Resin Co. Cash=${cash}, Revenue=${rev}. Question: ${q}` }] }], systemInstruction: { parts: [{ text: 'You are an expert Persian CFO assistant for Taraz 360. Answer concisely in Persian.' }] } })
+        });
+        if (res.ok) {
+          const data = await res.json(), txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (txt) { box.innerHTML += `<div class="chat-msg ai">${txt}</div>`; box.scrollTop = box.scrollHeight; return; }
+        }
+      } catch (e) {}
+      box.innerHTML += `<div class="chat-msg ai">${offlineReply}</div>`; box.scrollTop = box.scrollHeight;
+    }
+
+    /* 11. SETTINGS & HELPERS */
+    function renderAudit() {
+      document.getElementById('auditBody').innerHTML = state.auditLog.map(a => `<tr><td class="num">${a.time}</td><td><span class="badge badge-blue">${a.user}</span></td><td>${a.action}</td></tr>`).join('');
+    }
+    function exportBackupJSON() { downloadTextFile('taraz360_pars_pamchal_backup.json', JSON.stringify(state, null, 2)); toast('فایل پشتیبان JSON دانلود شد.'); }
+    function importBackupJSON(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { state = JSON.parse(r.result); saveState(); refreshAll(); toast('بکاپ بازیابی شد.'); } catch (err) { toast('فایل JSON نامعتبر است.'); } };
+      r.readAsText(f);
+    }
+    function resetDemoData() { state = getDemoState(); saveState(); refreshAll(); toast('داده‌ها به حالت نمونه بازنشانی شد.'); }
+    function downloadCSV(filename, rows) {
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' })); a.download = filename; a.click();
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function initAppUI() {
+      applyTheme(state.theme || 'sapphire');
+      document.body.classList.toggle('bg-paused', state.bgPaused);
+      document.getElementById('currencyBtn').textContent = 'واحد: ' + curLabel();
+      initDateSelectors();
+      updateLiveItemCalc();
+      renderVoucherEntry();
+      refreshAll();
+    }
+    function refreshAll() {
+      renderDashboard(); renderProformas(); renderCargoTracking(); renderCommission();
+      renderJournal(); renderLedgerAndTB(); renderStatements(); calcBOM();
+      renderInventory(); renderChecks(); renderHR(); renderPaymentQueue(); renderAudit();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBrandLogos();
+      startLoginVideoBackground();
+    });
+  </script>
+</body>
+</html>
